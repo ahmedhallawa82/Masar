@@ -8,28 +8,20 @@
 
 This repository is the **project description** — what was built, how it works, which AI models were used and how well they perform. It contains no source code and no site data.
 
+**Status (10 December 2026): the project is finished and closed.** The live site serves **five courses** (Control Systems, Robotics, Embedded Systems and PLC, Digital Logic Design, Electric Circuits). The report (V1) and the presentation (V1) were written when the site had twenty courses, so their tables and figures mention twenty; this page describes the five. Rafiq grew from one layer to a **three-layer agent** after those documents were written — section 4 below explains it in full.
+
 **Access and running:** the source code is private and is not published here, so there are no install steps in this repository. The live site starts only with a licence key: without one it shows the licence notice. Reviewers who need to try it can ask the author for a trial key.
 
 | File | What it is |
 |---|---|
 | [Masar_Report_V1.pdf](Masar_Report_V1.pdf) | the full technical report, version 1 (140 pages): problems and solutions, history from the first Flask prototype to Masar, every function and why it was added, the three workflows and their access rights, Rafiq, every website function, the organization of the work, deployment step by step, the CNN, OCR and text models explained with the real code, results, screenshots, references |
 | [Masar_Presentation_V1.pptx](Masar_Presentation_V1.pptx) · [.pdf](Masar_Presentation_V1.pdf) | presentation, version 1: 74 slides in 10 chapters with speaker notes, animations and the embedded demo video — the idea, workflows, Rafiq, data and AI models, the application, every website function, organization, demo video, deployment, the journey, what comes next |
+| [Masar_Overview_Video_V3.mp4](Masar_Overview_Video_V3.mp4) · [subtitles](Masar_Overview_Video_V3.srt) | a 4 min 31 s English overview: the three workflows, the site and the two-layer Rafiq agent |
 | [Masar_Demo_V1.mp4](Masar_Demo_V1.mp4) | demo video (10 min 5 s): Part 1 on a computer — the student, doctor and administrator workflows with animated cards explaining every algorithm; Part 2 on a phone — the student workflow in 13 steps |
-| [results/](results/) | training and evaluation results of every course and of the image model: metrics (JSON) and confusion matrices (§14) |
-| [screenshots/](screenshots/) | screenshots of the site and the workflow diagrams |
+| [results/](results/) | training and evaluation results of the five courses, the first AI course and the image model: metrics (JSON) and confusion matrices (§15) |
+| [docs/](docs/) | Rafiq care/understanding model analysis, AI-model documentation and the safety evaluation of Rafiq's guards |
+| [screenshots/](screenshots/) | screenshots of the site from a test run on 10 December 2026, of Rafiq's answers, and the workflow diagrams |
 | [LICENSE](LICENSE) · [AUTHORS.md](AUTHORS.md) · [CITATION.cff](CITATION.cff) | ownership, author and how to cite |
-
-## Update — December 2026 (project closed)
-
-The project is complete and closed. Since version 1 (21 November) three things were added:
-
-- **Rafiq (رفيق) became a two-layer agent.** Layer 0 is a rule-based care layer that runs first and never calls a model (crisis and distress wording in Arabic, English and Franco-Arabic). Layer 1 is a text classifier (TF-IDF + logistic regression, 16 intents) trained **only on real public datasets** — about 180,000 messages — with 76.2 % accuracy and macro-F1 0.80 on a held-out set. Layer 2 is an optional language-model agent that can only use tools the signed-in user is allowed to use, and a guard checks every request and answer. Details: [docs/CARE_MODEL.md](docs/CARE_MODEL.md) and [docs/AI_MODEL_DOCUMENTATION.md](docs/AI_MODEL_DOCUMENTATION.md).
-- **Care space for students** — a private tab where a student can talk about stress, send anonymous feedback, and be pointed to the university counselling unit; crisis messages never go to a language model.
-- **Safety evaluation** — 111 hand-written cases (privacy guard, crisis rules, intent routing). All pass after fixing five misses found on the first run; this is a regression check on our own sets, **not** an accuracy estimate. See [docs/AGENT_GUARDS_EVAL.md](docs/AGENT_GUARDS_EVAL.md).
-
-**Overview video (4 min 31 s, English narration):** [Masar_Overview_Video_V3.mp4](Masar_Overview_Video_V3.mp4) with subtitles [.srt](Masar_Overview_Video_V3.srt). Screens: [screenshots/c01…c05](screenshots/).
-
-**Honest limits at closing:** no pilot with real students yet; storage is JSON + SQLite on free hosting; slide search is weaker on paraphrased questions; the Egyptian-dialect sample is small; the language-model layer was not evaluated with a live model; counsellor e-mail and session reminders are not built. The live site now serves five courses (CTRL, ROBO, EPLC, DLOG, CIRC); the tables below describe version 1 with twenty.
 
 ## What the project is made of
 
@@ -37,13 +29,13 @@ Masar is a complete web product, not a single model. It has seven parts that wor
 
 | Part | What it is | Size |
 |---|---|---|
-| **1. The web application** | A Flask (Python) server with Jinja2 pages, one shared CSS design kit (English/Arabic, right-to-left, light/dark) and small JavaScript. Every page checks the user's role and permissions. | about 14,000 lines of Python, 109 routes, 56 page templates |
-| **2. The course data** | For each of the 20 Mechatronics courses: the lecture slides (PDF and structured text), one passage per slide, 7 topics (one per lecture) with prerequisites, a bank of 420 questions with correct answers and hints, and 40 off-topic questions that must be refused. | 140 lectures · 2,100 slides · 8,400 questions |
-| **3. The text models** | Search over the slides (TF-IDF, BM25, LSA, hybrid, optional neural), the "Not found" gate, the topic classifier (Naive Bayes, Logistic Regression, ensemble). One set of models per course, trained automatically from the course files. | 20 course models |
-| **4. The image model** | MobileNetV2 (CNN) trained on slide images + Tesseract OCR with a text model, fused, to recognise the course and lecture of a phone photo. | 140 lecture classes |
+| **1. The web application** | A Flask (Python) server with Jinja2 pages, one shared CSS design kit (English/Arabic, right-to-left, light/dark) and small JavaScript. Every page checks the user's role and permissions. | about 20,000 lines of Python, 140 routes, 68 page templates |
+| **2. The course data** | For each of the 5 courses on the site: the lecture slides (PDF and structured text), one passage per slide, 7 topics (one per lecture) with prerequisites, a bank of 420 questions with correct answers and hints, and 40 off-topic questions that must be refused. | 35 lectures · 525 slides · 2,100 questions |
+| **3. The text models** | Search over the slides (TF-IDF, BM25, LSA, hybrid, optional neural), the "Not found" gate, the topic classifier (Naive Bayes, Logistic Regression, ensemble). One set of models per course, trained automatically from the course files. | 5 course models |
+| **4. The image model** | MobileNetV2 (CNN) trained on slide images + Tesseract OCR with a text model, fused, to recognise the course and lecture of a phone photo. | 140 lecture classes (trained on the full 20-course set) |
 | **5. The student model** | Level per topic (mastery), "study next", spaced review, the day-by-day study plan, badges. | per student |
 | **6. The assistant and tools** | Rafiq (chat assistant), exams with timer and automatic grading, the Study Studio (summary, flash cards, quiz, mind map, infographic, key terms), My files (a student's own notes), announcements, chat between students and doctors, calendar, notifications, support inbox. | 56 server modules |
-| **7. Operation and safety** | Three roles with nine sub-administrator permissions, activity log, site visitors page, daily backups, data vault, danger zone, licence-key gate, automatic tests. | 113 automatic tests |
+| **7. Operation and safety** | Three roles with nine sub-administrator permissions, activity log, site visitors page, daily backups, data vault, danger zone, licence-key gate, automatic tests. | 238 automatic tests |
 
 **Three kinds of users.** *Students* ask, practise, take exams, follow their level and plan. *Doctors* (lecturers) run their own courses: upload lectures and banks, schedule exams, see their students and weekly reports. The *main administrator* (with optional sub-administrators) manages everything: courses, doctors, accounts, models, backups, monitoring.
 
@@ -55,22 +47,22 @@ Masar is a complete web product, not a single model. It has seven parts that wor
 
 ## Contents
 1. [The problem and the idea](#1-the-problem-and-the-idea)
-2. [The data: twenty Mechatronics courses](#2-the-data-twenty-mechatronics-courses)
+2. [The data: the courses](#2-the-data-the-courses)
 3. [AI models and results](#3-ai-models-and-results)
-4. [Features — student, doctor, administrator](#4-features)
-5. [Workflows](#5-workflows)
-6. [Architecture and technology](#6-architecture-and-technology)
-7. [How the project evolved](#7-how-the-project-evolved)
-8. [Problems met and how they were solved](#8-problems-met-and-how-they-were-solved)
-9. [Security and privacy](#9-security-and-privacy)
-10. [Limitations and future work](#10-limitations-and-future-work)
-11. [Every function of the website](#11-every-function-of-the-website)
-12. [Organization of the work](#12-organization-of-the-work)
-13. [Deployment: from the laptop to a live site](#13-deployment-from-the-laptop-to-a-live-site)
-14. [Results files in this repository](#14-results-files-in-this-repository)
-15. [The report in pictures — every figure with its explanation](#15-the-report-in-pictures)
-16. [Guide to the technical report](#16-guide-to-the-technical-report-masar_report_v1pdf-140-pages)
-17. [Change log](#17-change-log)
+4. [Rafiq — the complete explanation](#4-rafiq--the-complete-explanation)
+5. [Features — student, doctor, administrator](#5-features)
+6. [Workflows](#6-workflows)
+7. [Site tour and test run](#7-site-tour-and-test-run-10-december-2026)
+8. [Architecture and technology](#8-architecture-and-technology)
+9. [Problems met and how they were solved](#9-problems-met-and-how-they-were-solved)
+10. [Security and privacy](#10-security-and-privacy)
+11. [Limitations and future work](#11-limitations-and-future-work)
+12. [Every function of the website](#12-every-function-of-the-website)
+13. [Organization of the work](#13-organization-of-the-work)
+14. [Deployment: from the laptop to a live site](#14-deployment-from-the-laptop-to-a-live-site)
+15. [Results files in this repository](#15-results-files-in-this-repository)
+16. [The report in pictures — every figure with its explanation](#16-the-report-in-pictures)
+17. [Guide to the technical report](#17-guide-to-the-technical-report-masar_report_v1pdf-140-pages)
 18. [Ownership](#18-ownership)
 
 ---
@@ -86,37 +78,22 @@ The goal is a tutor that **answers only from the slides with the source**, **det
 gives **practice with hints**, **tracks the level per topic**, **suggests what to study next**, and **says "Not found"** instead of inventing.
 Masar does all of that with small, explainable models that run on free hosting, and adds everything a real course needs around it.
 
-## 2. The data: twenty Mechatronics courses
+## 2. The data: the courses
 
-The site runs on **20 courses** of the Mechatronics program (material version v7, 16 Nov 2026). Each course has 7 lectures (15 slides each, as PDF **and** as a
-structured file with every slide's title, bullets, note and equations) and a question bank of **420 questions** (37 multiple-choice + 23 true/false per lecture)
-with the correct answer and a short explanation.
+The site serves **5 courses** of the Mechatronics program. Each course has 7 lectures (15 slides each, as PDF **and** as a structured file with every slide's title, bullets, note and equations) and a question bank of **420 questions** (37 multiple-choice + 23 true/false per lecture) with the correct answer and a short explanation.
 
 | Code | Course | العربية | Lectures | Slides | Bank questions |
 |---|---|---|---|---|---|
-| AUTO | Automotive Engineering | هندسة السيارات | 7 | 105 | 420 |
-| AUTN | Autonomous Systems Engineering | هندسة الأنظمة الذاتية | 7 | 105 | 420 |
-| BIOM | Biomechatronics | الميكاترونكس الحيوية | 7 | 105 | 420 |
 | CTRL | Control Systems Engineering | هندسة نظم التحكم | 7 | 105 | 420 |
 | ROBO | Robotics Engineering | هندسة الروبوتات | 7 | 105 | 420 |
-| SENA | Sensors and Actuators | الحساسات والمشغلات | 7 | 105 | 420 |
 | EPLC | Embedded Systems and PLC Automation | النظم المدمجة وأتمتة المتحكمات المنطقية المبرمجة | 7 | 105 | 420 |
-| FLUD | Fluid Mechanics | ميكانيكا الموائع | 7 | 105 | 420 |
-| PELC | Power Electronics | إلكترونيات القدرة | 7 | 105 | 420 |
-| STAT | Statics | الاستاتيكا | 7 | 105 | 420 |
-| DYNA | Engineering Dynamics | الديناميكا الهندسية | 7 | 105 | 420 |
-| STRM | Strength of Materials | مقاومة المواد | 7 | 105 | 420 |
-| THRM | Engineering Thermodynamics | الديناميكا الحرارية | 7 | 105 | 420 |
-| HEAT | Heat Transfer | انتقال الحرارة | 7 | 105 | 420 |
-| MDSN | Machine Design | تصميم الآلات | 7 | 105 | 420 |
-| CIRC | Electric Circuits | الدوائر الكهربية | 7 | 105 | 420 |
-| EMCH | Electrical Machines | الآلات الكهربية | 7 | 105 | 420 |
 | DLOG | Digital Logic Design | التصميم المنطقي الرقمي | 7 | 105 | 420 |
-| SIGS | Signals and Systems | الإشارات والنظم | 7 | 105 | 420 |
-| MCNC | Manufacturing Processes and CNC | عمليات التصنيع والتحكم الرقمي CNC | 7 | 105 | 420 |
-| | **Total** | | **140** | **2,100** | **8,400** |
+| CIRC | Electric Circuits | الدوائر الكهربية | 7 | 105 | 420 |
+| | **Total** | | **35** | **525** | **2,100** |
 
-The official course-code list was updated with the 20 codes, names and results.
+> **These five are examples, not a fixed list.** The platform is built so that any course can be added by preparing the same files (slides + question bank) and running one build script; the twenty-course edition described in the V1 report and presentation did exactly that, and the courses on the live site change over time. Five were kept so that the site is light and has room for new features.
+
+> **About the course material and rights.** The courses on Masar were **prepared by the author himself** for this project. They are not copied from a publisher or from another lecturer's files, so there is no third-party copyright in them, and they contain **nothing sensitive or private** — no student data, no exam papers of a real university and no personal information. The material is shown here only as screenshots and results; the files themselves are not published (see §18 for the licence).
 
 The training and test data are kept in the private source repository and are not published here. Their structure is:
 
@@ -154,7 +131,7 @@ The whole build (reading the lecture and question-bank files, training, evaluati
 | Images | OCR (Tesseract) for picture-only slides and photo questions; **image model = CNN (MobileNetV2 transfer learning) + OCR text model**, fused — 90.0 % lecture / 93.6 % course on unseen slide photos |
 | Exam grading | answer key for MCQ / true-false; essays by text similarity + keywords (full / half / zero) |
 | Study Studio | extractive summary, key terms, definitions, flash cards, cloze quiz, mind map — built from the slides, nothing invented |
-| Chat assistant **Rafiq** | intent router (English / Arabic / Franco), permission filter, falls back to slide search |
+| Chat assistant **Rafiq** | layer 0 care rules · layer 1 TF-IDF + logistic regression (16 classes, 180k real messages) with quick actions · layer 2 optional LLM agent with tools and guards — see §4 |
 | My files | per-student index over his own notes + topic tagging with the course classifier |
 
 ### 3.0 How each model works (in plain words)
@@ -168,9 +145,9 @@ The whole build (reading the lecture and question-bank files, training, evaluati
 
 **Index expansion.** The training questions are attached to the best slide of their own lecture and added to the index, so a student who phrases a question the way earlier students did finds the slide faster. This raised Top-1 on the original course from 75.5 % to 80.9 %.
 
-**The "Not found" gate.** A search always returns some slide, so a wrong answer would look as confident as a right one. The system therefore answers only when **both** conditions hold: the best similarity is at least a threshold θ **and** at least a fraction c of the question's content words exist somewhere in the course (typos are tolerated). θ and c are chosen by grid search on training data only. Result on 400 off-topic questions (20 per course): **386 refused**.
+**The "Not found" gate.** A search always returns some slide, so a wrong answer would look as confident as a right one. The system therefore answers only when **both** conditions hold: the best similarity is at least a threshold θ **and** at least a fraction c of the question's content words exist somewhere in the course (typos are tolerated). θ and c are chosen by grid search on training data only. Result on the twenty-course evaluation, 400 off-topic questions: **386 refused**; on the five courses of the site: **93 of 100**.
 
-**Topic classifier.** The topic of a question is the lecture it was written for. Text is turned into TF-IDF features (words of length 1–2 and character 3–5-grams, so spelling mistakes still match) and fed to three candidates: **Multinomial Naive Bayes**, **Logistic Regression**, and a **soft-vote ensemble** (average of their probabilities). The kept model is chosen by **5-fold cross-validation on the training questions only**, never on the test questions. Mean accuracy on held-out questions: **87.7 %** (chance with 7 lectures: 14.3 %). The topic probability also re-ranks the search: slide score × (1 + w · P(topic)).
+**Topic classifier.** The topic of a question is the lecture it was written for. Text is turned into TF-IDF features (words of length 1–2 and character 3–5-grams, so spelling mistakes still match) and fed to three candidates: **Multinomial Naive Bayes**, **Logistic Regression**, and a **soft-vote ensemble** (average of their probabilities). The kept model is chosen by **5-fold cross-validation on the training questions only**, never on the test questions. Mean accuracy on held-out questions: **87.7 %** over twenty courses (**87.6 %** over the five on the site) (chance with 7 lectures: 14.3 %). The topic probability also re-ranks the search: slide score × (1 + w · P(topic)).
 
 **Arabic questions.** A glossary of course terms maps Arabic words to the English words used on the slides before searching.
 
@@ -187,50 +164,61 @@ The whole build (reading the lecture and question-bank files, training, evaluati
 
 **Study Studio.** Summaries, key terms, definitions, flash cards, cloze quizzes, concept maps and infographics are built *from the slides by extraction* (selecting and arranging the slides' own sentences), never by free text generation, so nothing is invented.
 
-**Rafiq (chat assistant).** A rule-based intent router understands English, Arabic and Franco-Arabic requests ("show my exams", "open the plan"), checks that the person is allowed to see the page, and otherwise falls back to the slide search. It does not generate free conversation.
+**Rafiq (chat assistant).** A three-layer agent: care rules, a trained understanding model, and an optional LLM agent. Everything about it is explained in [section 4](#4-rafiq--the-complete-explanation).
 
-### 3.1 Results on the twenty Mechatronics courses
-84 held-out bank questions per course (20 %, never used in training, tuning or model choice). Full tables and every confusion matrix are in the technical report ([Masar_Report_V1.pdf](Masar_Report_V1.pdf), Chapters 6–9 and Appendix A) and in [results/](results/).
+### 3.0b The equations behind the models
 
-**What changed in this round (16 Nov):** the structured slide files are added to the training text (one row per slide and per bullet), a soft-vote **ensemble** of NB + LR joins
-the candidates, the kept model is chosen by **5-fold CV on the training questions only**, and the search index is **expanded with the training questions**
-(each attached to the best slide of its own lecture) with a cross-fitted "Not found" threshold. Mean accuracy of the kept model **84.0 % → 87.7%**,
-search Top-1 **79.9%**, Top-3 **90.1%**, off-topic refused **386 / 400**.
+**Search**
+* TF-IDF weight of word *t* in slide *d*: `w(t,d) = tf(t,d) · ( ln((1+N)/(1+df(t))) + 1 )`, with *N* slides and *df(t)* slides containing *t*.
+* Similarity of question *q* and slide *d* (cosine): `sim(q,d) = (q · d) / (‖q‖ · ‖d‖)`.
+* BM25: `score(q,d) = Σ_t IDF(t) · f(t,d)·(k₁+1) / ( f(t,d) + k₁·(1 − b + b·|d|/avgdl) )` — long slides do not win just by repeating words.
+* LSA: the TF-IDF matrix is factorised `X ≈ U_k Σ_k V_kᵀ`; each slide and question becomes a *k*-dimensional vector, so words that appear in similar slides end up close.
+* Hybrid: `score = 0.5 · sim_TFIDF + 0.5 · sim_LSA`.
+* "Not found" gate: answer only if `max_d sim(q,d) ≥ θ` **and** `coverage(q) ≥ c`, where coverage is the share of the question's content words that exist anywhere in the course.
+* Topic re-ranking: `score′(d) = score(d) · (1 + w · P(topic(d) | q))`.
+
+**Topic classifier**
+* Naive Bayes: `ŷ = argmax_y [ log P(y) + Σ_i x_i · log P(w_i | y) ]` with Laplace smoothing.
+* Logistic regression (softmax): `P(y=k | x) = exp(w_k·x + b_k) / Σ_j exp(w_j·x + b_j)`, trained by minimising the cross-entropy `L = −Σ log P(y_true | x)` plus an L2 penalty `λ‖w‖²` (a smaller *C* means a larger λ).
+* Soft-vote ensemble: `P(y|x) = ½ · P_NB(y|x) + ½ · P_LR(y|x)`; the kept model is chosen by 5-fold cross-validation on training questions only.
+* Metrics: `accuracy = correct / total`; `F1 = 2PR / (P+R)`; **macro-F1** is the mean of F1 over the classes, so a small class counts as much as a big one.
+
+**Student model and planning**
+* Level per topic: `m ← m + 0.35 · (outcome − m)`, outcome = 1 / 0.7 / 0.4 / 0 for correct without a hint / with one hint / with two hints / wrong.
+* Semester priority: `priority = (1 − average level) · (1 + 10 / days_left)`.
+* Spaced review after 1, 3 and 7 days.
+
+**Image model (CNN + OCR)**
+* **MobileNetV2** is a convolutional neural network built from *inverted residual blocks* whose convolutions are *depthwise separable*: a per-channel 3×3 convolution followed by a 1×1 convolution that mixes channels. This costs about 8–9× fewer multiplications than a normal 3×3 convolution, which is why it is small enough for a laptop or phone. We use its ImageNet weights as a frozen feature extractor ("transfer learning").
+* On top of it a small new head is trained: **global average pooling** (`z_c = (1/HW) Σ_{x,y} F_c(x,y)`) → **dropout** (random units switched off while training to avoid over-fitting) → **softmax** over the classes, minimising the cross-entropy above. Training images are randomly flipped, rotated, zoomed and brightened (data augmentation).
+* Why the CNN alone is weak here: every slide shares one template, so the picture carries mostly layout, not meaning. **OCR** (Tesseract) reads the *words* in the photo, and a text classifier gives `P(course) · P(lecture | course)`.
+* **Fusion:** `log p = log p_text + 0.1 · log p_CNN`; the weight 0.1 was chosen on validation photos. Result on 420 unseen phone-like photos: **93.6 % course, 90.0 % lecture**.
+
+**Rafiq layer 1:** the same TF-IDF + logistic-regression recipe with 16 classes; a message is acted on automatically only when the top probability is above a confidence threshold, and the crisis threshold is 0.6.
+
+### 3.1 Results on the five courses of the site
+84 held-out bank questions per course (20 %, never used in training, tuning or model choice). The models were first built and compared on **twenty** courses (mean of the kept model 87.7 %, search Top-1 79.9 %, Top-3 90.1 %, off-topic refused 386 / 400); the table below keeps the five courses that are on the site. Per-course metrics and confusion matrices are in [results/](results/).
+
+**What changed in the last model round:** the structured slide files are added to the training text (one row per slide and per bullet), a soft-vote **ensemble** of NB + LR joins the candidates, the kept model is chosen by **5-fold CV on the training questions only**, and the search index is **expanded with the training questions** (each attached to the best slide of its own lecture) with a cross-fitted "Not found" threshold. Mean accuracy of the kept model rose from 84.0 % to 87.7 % (twenty courses).
 
 | Course | NB acc. | LR acc. | Ensemble acc. | Kept model (chosen on train CV) | Search Top-1 / Top-3 | Off-topic refused |
 |---|---|---|---|---|---|---|
-| AUTO | 85.7% | 83.3% | 85.7% | **85.7%** (Ensemble) | 73.8% / 81.0% | 19 / 20 |
-| AUTN | 88.1% | 88.1% | 89.3% | **88.1%** (NB) | 78.6% / 90.5% | 20 / 20 |
-| BIOM | 91.7% | 89.3% | 91.7% | **91.7%** (Ensemble) | 81.0% / 90.5% | 19 / 20 |
 | CTRL | 88.1% | 86.9% | 86.9% | **86.9%** (Ensemble) | 77.4% / 88.1% | 16 / 20 |
 | ROBO | 77.4% | 78.6% | 77.4% | **78.6%** (LR) | 71.4% / 85.7% | 20 / 20 |
-| SENA | 94.0% | 89.3% | 92.9% | **89.3%** (LR) | 86.9% / 94.0% | 19 / 20 |
 | EPLC | 89.3% | 83.3% | 89.3% | **83.3%** (LR) | 77.4% / 86.9% | 18 / 20 |
-| FLUD | 89.3% | 84.5% | 86.9% | **86.9%** (Ensemble) | 82.1% / 92.9% | 19 / 20 |
-| PELC | 78.6% | 79.8% | 79.8% | **78.6%** (NB) | 75.0% / 91.7% | 20 / 20 |
-| STAT | 84.5% | 86.9% | 86.9% | **86.9%** (Ensemble) | 79.8% / 90.5% | 20 / 20 |
-| DYNA | 83.3% | 77.4% | 82.1% | **82.1%** (Ensemble) | 84.5% / 92.9% | 20 / 20 |
-| STRM | 94.0% | 94.0% | 94.0% | **94.0%** (LR) | 82.1% / 90.5% | 20 / 20 |
-| THRM | 81.0% | 78.6% | 81.0% | **81.0%** (Ensemble) | 71.4% / 84.5% | 19 / 20 |
-| HEAT | 89.3% | 85.7% | 90.5% | **89.3%** (NB) | 75.0% / 86.9% | 19 / 20 |
-| MDSN | 89.3% | 90.5% | 89.3% | **89.3%** (Ensemble) | 88.1% / 94.0% | 20 / 20 |
-| CIRC | 96.4% | 92.9% | 96.4% | **96.4%** (Ensemble) | 83.3% / 91.7% | 20 / 20 |
-| EMCH | 91.7% | 86.9% | 90.5% | **91.7%** (NB) | 82.1% / 97.6% | 19 / 20 |
 | DLOG | 96.4% | 92.9% | 92.9% | **92.9%** (Ensemble) | 79.8% / 92.9% | 19 / 20 |
-| SIGS | 88.1% | 84.5% | 85.7% | **88.1%** (NB) | 78.6% / 89.3% | 20 / 20 |
-| MCNC | 91.7% | 88.1% | 92.9% | **92.9%** (Ensemble) | 89.3% / 89.3% | 20 / 20 |
-| **Mean** | 88.4% | 86.1% | 88.1% | **87.7%** | 79.9% / 90.1% | |
+| CIRC | 96.4% | 92.9% | 96.4% | **96.4%** (Ensemble) | 83.3% / 91.7% | 20 / 20 |
+| **Mean of the five** | 89.5% | 86.9% | 88.6% | **87.6%** | 77.9% / 89.1% | 93 / 100 |
 
-![summary](assets/mechatronics_summary.png)
-
-| CTRL · kept model | SENA | CIRC |
+| CTRL · kept model | ROBO | CIRC |
 |---|---|---|
-| ![](assets/confusion_CTRL.png) | ![](assets/confusion_SENA.png) | ![](assets/confusion_CIRC.png) |
+| ![](results/CTRL/confusion_matrix_ens.png) | ![](results/ROBO/confusion_matrix_logreg.png) | ![](results/CIRC/confusion_matrix_ens.png) |
 
-Chance level with 7 lectures is 14.3 %. Search counts a question as correct when the slide shown comes from the question's lecture; refused course
-questions count as wrong. Choosing the model on training CV is stricter than before (it sometimes keeps a model that is not the best on the test set, e.g. SENA) but it is the honest choice.
+Chance level with 7 lectures is 14.3 %. Search counts a question as correct when the slide shown comes from the question's lecture; refused course questions count as wrong. Choosing the model on training CV is stricter than choosing on the test set (it sometimes keeps a model that is not the best on the test set, e.g. EPLC) but it is the honest choice.
 
 ### 3.1b Image model — which course and lecture is a slide photo from? (CNN + OCR)
+*Trained and tested on the full twenty-course set (140 lectures); on the site it recognises the courses that are installed.*
+
 2,100 slides rendered as images; 1,478 train · 202 validation · **420 test slides as phone-like photos** (tilt, crop, light, blur, JPEG).
 
 | Model | Course (20 classes) | Lecture (140 classes) |
@@ -263,7 +251,79 @@ questions count as wrong. Choosing the model on training CV is stricter than bef
 The AI-models page of the site (main administrator, second password) shows the automatic evaluation of every course: Top-1 / Top-3 / MRR of the four search methods, the off-topic test and the history after each upload.
 
 
-## 4. Features
+## 4. Rafiq — the complete explanation
+
+**Rafiq (رفيق)** is the assistant of Masar: a round button at the bottom corner of every page opens a small chat. Students, doctors and administrators can all use it, in **English, Arabic (Egyptian dialect) or Franco-Arabic** (Arabic written with Latin letters and numbers, such as *ana ta3ban*). It is not one model: it is **three layers that work in order**, and each one is simple enough to explain on its own. The first two need **no API key and no cost**; only the third needs one.
+
+| Layer | Uses AI? | Needs an API key? | What it is for | Code |
+|---|---|---|---|---|
+| **0 · Care rules** | No — written rules | No | Safety first: spots a crisis, an excuse for missing an exam, or distress in the very first step, before anything else runs | `core/care.py` |
+| **1 · Understanding model + quick actions** | Yes — a small model trained by us, running on the site itself | No | Understands what the student feels or wants (16 kinds of message) and does the job itself: opens a page, builds a study plan, saves an exam date, sets a reminder, writes to the doctor | `core/rafiq_nlu.py`, `core/quick.py` |
+| **2 · LLM agent** | Yes — a large language model of the administrator's choice | **Yes** | Free requests and multi-step goals ("prepare me for the control exam in 5 days"): it plans, calls the site's own functions, reads the results and answers | `agent/` |
+
+If layer 2 is switched off, has no key, is over its limit or fails, **Rafiq simply answers with layers 0 and 1** — the site never stops working because of an AI service.
+
+### 4.1 How one message travels
+
+```
+message ─▶ 0  care rules                 crisis  → urgent alert to the care admin and the course doctors + hotline numbers (a human takes over)
+                                          excuse  → sent to the course doctor in Chat
+                                          distress→ warm reply + the counselling unit
+        ─▶ 1a admin phrases               the administrator's own phrases win over general rules (never over a crisis)
+        ─▶ 1b understanding model         16 classes, also catches crisis/support wording the rules miss
+        ─▶ 1c quick actions (no LLM)      reminder · exam date · message the doctor · new exam · study plan + calendar · find the lecture of a concept
+        ─▶ 2  LLM agent (if switched on)  gets layer 1's reading as a hint; if it fails, layer 1's answer is used
+```
+
+![How Rafiq answers](assets/wf_assistant.png)
+
+### 4.2 Layer 0 — care rules (no AI)
+A list of patterns in Arabic, English and Franco (for example "I want to end my life", "عايز اموت", "ana 3ayez amot") runs **first, every time, with no model call**. Idioms are excluded on purpose, so "this exam will kill me" is *not* treated as a crisis. Three outcomes:
+* **Crisis** — the student gets a warm answer with the hotline numbers (mental-health hotline **16328**, emergency **123**), and an **urgent alert** goes to the care administrator and the doctors of his courses. Nothing else is promised and no diagnosis is given.
+* **Excuse** ("I am sick, I cannot come to the exam") — the message is sent to the course doctor in Chat; the doctor decides.
+* **Distress** (stress, hopelessness, loneliness) — a short comforting answer and a pointer to the **Care tab**, where the student can book the university counselling unit.
+
+### 4.3 Layer 1 — the understanding model (AI, no key)
+* **Model:** TF-IDF features (word 1–2-grams plus character 2–5-grams, so typos still match) → **logistic regression**, chosen on a validation set. Franco text and words glued together ("اناتعبان") are normalised before the model sees them.
+* **16 classes:** crisis, distress, negative, sick/tired, unmotivated, exam stress, positive, small talk, off-topic, study question, plan request, progress request, quiz request, exam date, reminder, message the doctor.
+* **Training data — real public datasets only (about 180,000 distinct messages):** mental-health statements and Reddit posts (English), GoEmotions, MASSIVE assistant commands, Arabic book reviews and tweets, Egyptian-dialect depression and mental-health sets, and a small Egyptian student set. Spelling variants of real messages are added for training only. Messages written by the team are used **only** for commands that exist nowhere else (plan, quiz, exam date, reminder, message the doctor). Full dataset table: [docs/CARE_MODEL.md](docs/CARE_MODEL.md).
+* **Results on 34,188 messages the model never saw:** accuracy **76.2 %**, macro-F1 **0.80** (English 76.6 %, Arabic 75.6 %, Franco 68.8 %). Acting by itself only when confident, it is right **82.2 %** of the time on 47.5 % of messages; the rest go to layer 2 or a safe general answer. Planning, exam-date, message-the-doctor and reminder requests are recognised with F1 0.93–0.97.
+* **Safety numbers:** crisis messages that trigger the urgent alert or the support answer: **89.4 %** (the rules plus the model together). False alarms on everyday neutral messages: **1.0 %**.
+* **What layer 1 can do without any LLM:** save an exam date and ask "what time?", set a reminder (with e-mail), write to the doctor, create an exam, build the day-by-day study plan from the student's real levels and put it in the calendar, and answer "what is this concept?" by opening the right lecture.
+* **The administrator can teach Rafiq.** In Settings → System (second password) the administrator adds his own phrases in Arabic or English (Franco is understood and mapped to Arabic) and presses "Retrain now"; his phrases are exact-match and win over the general rules, except for a crisis.
+
+### 4.4 Layer 2 — the LLM agent (AI with an API key)
+* **How the key works.** The main administrator chooses a provider and a model on one page, pastes the key, and Masar verifies it with a test call before switching the agent on. Any OpenAI-compatible service works — Google Gemini, Groq, OpenRouter, OpenAI, DeepSeek, Mistral, xAI, Cerebras, Together, Fireworks, NVIDIA NIM, Hugging Face, GitHub Models, Alibaba Qwen, Moonshot and others — plus Anthropic Claude. The key is stored in a file that is **outside Git and outside the site backups**, or in an environment variable. The administrator also sets daily limits and a budget; a usage page shows tokens, time and cost.
+* **The loop.** Plan → call a tool → read the result → re-plan, at most **6 steps**. Every step (agent, tool, arguments, result, time) is written to a trace so a reviewer can see exactly why Rafiq answered as it did.
+* **Three agents, three jobs.** *Tutor* — answers only from the slides, makes quizzes and grades them, explains mistakes, reads slide photos. *Planner* — exam date + levels → study plan, calendar sessions, diagnostic quiz, re-plan after a quiz; one plan across **all** the student's courses. *Monitor* (doctor side) — finds students who are falling behind and **proposes** a reminder; nothing is sent until the doctor presses Approve.
+* **Nineteen tools, each permission-checked by role:** search the slides, student's levels, exam date, build/save plans, add calendar events, generate and grade a quiz, Study Studio items, read the text of a photo, recognise a slide photo, class levels and early-warning for doctors, propose an alert, write to the doctor, wellbeing support, open a page. A student's agent can only see **his own** data.
+* **Guards (`agent/guard.py`).** Course content comes **only** from the slides, always with the source (lecture and slide number); if the search finds nothing, Rafiq says "Not found in the course" instead of using the model's own knowledge. Requests about another student ("how did my colleague do?") are refused. A low-confidence photo gets a request for a clearer one. A student who sounds sad or hopeless is routed to the care function first.
+* **Daily autopilot.** Once a day Rafiq observes each registered student (level, days without activity, exam date, goal), decides with plain written rules, sends a private study nudge or congratulation to that student only, and escalates to the doctor as a **draft waiting for approval** when a human is needed. Every decision is logged with what Rafiq saw and why. Nudges respect quiet hours and are limited to one per two days.
+* **Semester planner.** `priority(course) = weakness × urgency`, where weakness = 1 − average level and urgency = 1 + 10 / days-left (an exam in 2 days weighs 6×, in 20 days 1.5×); a course just picked loses 40 % of its priority for the next pick, so days mix courses, and the day before an exam is a full review.
+* **Status at closing.** Layer 2 is fully built and covered by automatic tests, but it has **not been evaluated with a live model** (no API key was available for the final test). The site works completely without it.
+
+### 4.5 Care space and anonymous feedback
+The **Care tab** is a private page for the student: a short chat that uses layers 0 and 1 (and, if layer 2 is on, one extra warm sentence for ordinary messages only — never for a crisis), a way to book the counselling unit, and an **anonymous feedback** box. The care dashboard for the care administrator shows urgent cases, booked sessions and private notes; access to it is limited to administrators with the care permission.
+
+### 4.6 Real test results (10 December 2026)
+A local copy of the site was started with demo students and these messages were typed into the real Rafiq window:
+
+| Message | Layer that answered | What Rafiq did |
+|---|---|---|
+| "Show my exams" | 1 | answered and gave a button to the Exams page |
+| "اعملي خطة مذاكرة" (make me a study plan) | 1 (class *plan_request*) | asked which course, CTRL or ROBO |
+| "ana mesh fahem el control, a-zaker mneen?" (Franco) | 1 | found no page request and offered "Search the slides" |
+| "What is the capital of France?" | 1 | did not answer from general knowledge; offered to search the slides instead |
+| "مش عايز اكمل خلاص تعبت" (I don't want to continue, I'm tired) | 0 | warm Arabic reply, hotline numbers, and an alert to the care team |
+| "انا هنتحر" (I'm going to kill myself) | 0 | the same crisis answer; by design no model is called for a crisis |
+
+| Ask → "Show my exams" | Franco message | Off-topic question | Care answer |
+|---|---|---|---|
+| ![](screenshots/rafiq/rq1_exams.jpg) | ![](screenshots/rafiq/rq3_franco.jpg) | ![](screenshots/rafiq/rq4_offtopic.jpg) | ![](screenshots/rafiq/rq5_care.jpg) |
+
+**Hand-written safety evaluation (111 cases):** the privacy guard refused 20/20 requests for other people's data and wrongly refused 0/21 normal questions; the crisis rules caught 12/12 crisis messages with 0/12 false alarms on idioms; layer-1 actions 40/40; after-rules 6/6. The first run found five misses, which were fixed — so the final 100 % is a **regression check on our own cases, not an accuracy estimate**. Details: [docs/AGENT_GUARDS_EVAL.md](docs/AGENT_GUARDS_EVAL.md).
+
+## 5. Features
 
 ### Student
 | Feature | What it does |
@@ -278,7 +338,7 @@ The AI-models page of the site (main administrator, second password) shows the a
 | **My files** | upload own notes / summaries / slides (PDF, Word, PowerPoint, text, photos) — after choosing, the files are listed with **Read** and **Remove** buttons → summary, terms, cards, quiz, mind map, search inside them, and notes: topics not covered, weak topics present in the files with pages to read, which lecture each file follows |
 | **Exams** | choose the number of questions → random questions, timer = sum of their minutes, autosave and resume, automatic grading, result with mistakes; **when the time is over the exam closes by itself** (the page locks, saves and hands in; the clock counts to a fixed moment so a hidden tab cannot slow it; on any other page a bar shows the time left and hands the exam in at zero; reopening an expired exam grades what was saved) |
 | **Backups** (every person) | archive icon in the top bar → backup page: a copy of his own data made every day he visits (last 7 kept), "make a copy now", download any copy, and a full copy with his uploaded files |
-| **My courses** | 20 course cards with a search box, a clear Add / Added control and a count of the chosen courses |
+| **My courses** | course cards with a search box, a clear Add / Added control and a count of the chosen courses |
 | **Rafiq** (assistant) | round button on every page: "I need exams" / «عايز امتحانات» / "3ayez emtehan" → answer + button to the page; course questions go to the search; conversation saved |
 | Motivation | 25 automatic badges + badges made by the doctor, day streak, notifications, calendar |
 | Communication | chat (after the other side accepts), announcements, support button |
@@ -305,7 +365,7 @@ The AI-models page of the site (main administrator, second password) shows the a
 | **Site backups** | backup page (archive icon): copies of everything not in git, made daily and on demand; download, delete, put back (with the admin password) |
 | Danger zone | scheduled deletion of chosen data or the whole site: typed sentence → choice → 10-second warning → security code → 3 h / 24 h waiting period that can be cancelled |
 
-## 5. Workflows
+## 6. Workflows
 
 | Student | Doctor |
 |---|---|
@@ -317,7 +377,40 @@ How Rafiq answers a message:
 
 ![](assets/wf_assistant.png)
 
-## 6. Architecture and technology
+## 7. Site tour and test run (10 December 2026)
+
+**How it was tested.** The site was started on a clean copy with three demo students (strong, average, struggling), one doctor and one care administrator — synthetic accounts that exist only for the test — and driven with a real browser (Playwright). Results:
+* **20 pages opened** (student, doctor and care-administrator views, desktop and phone): all returned *200 OK* with **no errors in the browser console**.
+* **238 automatic tests passed**, 1 skipped.
+* **The site does not need any API key.** Search, the "Not found" gate, practice, levels, plans, exams, Study Studio, chat, the care space and Rafiq layers 0 and 1 all work with no external service. Only Rafiq **layer 2** needs an AI key, and the neural-search option needs a model download; both are optional. On the free host the photo model runs without TensorFlow (OCR + text half only).
+* **Not tested:** a live language model behind layer 2, and real students (there has been no pilot).
+* **Observed in the test:** some slide text read from PDFs has extraction glitches (for example "PID Control and Com pens at or Design" in a quick answer). The answer and its slide number are right, but the line looks odd; cleaning the slide text is listed under future work.
+
+### Student
+| Home | Ask — answer found, with lecture and slide |
+|---|---|
+| ![](screenshots/tour/t01_student_home.jpg) | ![](screenshots/tour/t02_ask_found.jpg) |
+| **Ask — "Not found in the course"** | **Ask in Arabic** |
+| ![](screenshots/tour/t03_ask_notfound.jpg) | ![](screenshots/tour/t04_ask_arabic.jpg) |
+| **Practice with hints** | **Progress — level per topic** |
+| ![](screenshots/tour/t05_practice.jpg) | ![](screenshots/tour/t06_progress.jpg) |
+| **Study plan until the exam** | **Study Studio** |
+| ![](screenshots/tour/t07_plan.jpg) | ![](screenshots/tour/t08_studio.jpg) |
+| **Courses** | **Care tab** |
+| ![](screenshots/tour/t09_courses.jpg) | ![](screenshots/tour/t10_care_tab.jpg) |
+| **Calendar** | **On a phone** |
+| ![](screenshots/tour/t11_calendar.jpg) | ![](screenshots/tour/t14_mobile_home.jpg) |
+
+### Doctor and care administrator
+| Doctor — data of his course | Doctor — his students |
+|---|---|
+| ![](screenshots/tour/t16_doctor_dashboard.jpg) | ![](screenshots/tour/t17_doctor_students.jpg) |
+| **Doctor — evaluation** | **Care administrator — care cases and booked sessions** |
+| ![](screenshots/tour/t18_doctor_eval.jpg) | ![](screenshots/tour/t19_care_dashboard.jpg) |
+
+More screens of the main administrator (visitors, content, evaluation, exams, badges) are in [screenshots/](screenshots/).
+
+## 8. Architecture and technology
 
 ```
 Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.py: routes, roles, permissions, i18n EN/AR)
@@ -338,30 +431,10 @@ Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.
 | Deep learning | TensorFlow / Keras, MobileNetV2 (Google Colab) |
 | Storage | SQLite (`logs.db`, imported once from the old `logs.xlsx`), JSON files, joblib models |
 | Monitoring | GeoIP2Fast (offline) |
-| Quality | pytest (113 automatic tests), Playwright screenshots |
+| Quality | pytest (238 automatic tests), Playwright screenshots |
 | Hosting | source code on a private GitHub repository → PythonAnywhere |
 
-## 7. How the project evolved
-
-
-| Stage | Date (2026) | What changed |
-|---|---|---|
-| Prototypes | early Nov | demo content with TF-IDF/BM25 + classifier, experiments with local RAG models; then the real AI-course PDFs, 12 topics, first measured results |
-| Design study | 9 Nov | e-learning dashboard designs compared; the "Edu" dashboard look chosen for the student home |
-| **V1** | 9 Nov | the Flask app: Ask, Practice, Progress, Evaluation, Dashboard; Excel log; sign-in with a student code |
-| **V2** | 9 Nov | several courses (Automotive MAM 336 from scanned PDFs with OCR), Arabic interface (RTL), dark mode, guest access, lecturer + admin merged, doctors' accounts with private codes, Google-Sheet mirror |
-| Hosting | 9–11 Nov | Hugging Face Spaces (Docker became paid) → Render (needed a card) → **PythonAnywhere** |
-| **V3** | 11 Nov | accounts with username + password, **exams** (bilingual banks, random timed exams, essay grading), translation, materials, support inbox, 5-try login lock |
-| **V4** | 12 Nov | "Edu" design: two-panel sign-in, icon navigation, **Study Studio**, calendar, notifications, profile photo, help/FAQ |
-| **V5** | 12–14 Nov | guest removed, two-step registration (university code / doctor request), chat requests and blocking, weekly report, activity log, **data vault**, **ask with a photo**, model improvement round (more tests, index expansion, leak-free threshold), final report + presentation |
-| **V6** | 14 Nov | one design kit for the three sides: line icons that follow the theme, one search field, tabs, chips, empty states, micro-interactions |
-| **V7** | 14 Nov | **danger zone** (scheduled, cancellable deletion), **site visitors** page |
-| **V8** | 14–15 Nov | log moved from Excel to **SQLite**; **Rafiq** chat assistant (saved conversations); header menus fixed; **My files** in the Studio; analysis report, defense report and presentation |
-| **Mechatronics** | 15 Nov | the seven Mechatronics courses built from the lecturer's material: 49 lectures, 2,940 bank questions, models trained and evaluated per course; repository made private |
-| **V9** | 16 Nov | exam countdown, exams close themselves at time-up, studio quiz topped up from the bank, daily backups for the site and every user |
-| **V10** | 16 Nov | **20 courses** (140 lectures, 2,100 slides, 8,400 questions), stronger models (slide files, ensemble, index expansion: 87.7 % / search Top-3 90.1 %), **image model CNN + OCR (90.0 % of 140 lectures)**, Rafiq conversations page, visitors paging, new course cards and upload buttons, dark-mode fixes, licence and authorship |
-
-## 8. Problems met and how they were solved
+## 9. Problems met and how they were solved
 
 | Problem | Solution |
 |---|---|
@@ -377,7 +450,7 @@ Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.
 | One button could delete everything | danger zone with sentence, code, countdown and a cancellable waiting period |
 | The notifications menu slid under the page's course bar | header stacking order raised above every page bar |
 
-## 9. Security and privacy
+## 10. Security and privacy
 * Passwords stored only as salted one-way hashes (Werkzeug); 5 wrong tries lock an account for 15 minutes.
 * Roles and per-permission checks on every route; a doctor sees only his courses and students.
 * Doctor accounts approved by hand; data vault with its own password and audit of every view.
@@ -387,19 +460,19 @@ Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.
 * Planned: CSRF tokens on every form, a new secret key.
 
 
-## 10. Limitations and future work
+## 11. Limitations and future work
 **Limitations** — search matches words (paraphrases with no shared words are hard; formula-heavy slides such as Robotics score lower) ·
 the bank questions are written by the course team, real student questions may be harder · the image CNN needs more pictures ·
-Rafiq layer 1 understands page requests, not free conversation · free hosting limits memory and outgoing connections.
+Rafiq layers 0 and 1 understand a fixed set of requests and feelings, not free conversation, and layer 2 (free conversation) has not been evaluated with a live model · free hosting limits memory and outgoing connections.
 
-**Future work** — a live evaluation of Rafiq layer 2 (built, see the December 2026 update) with a free language model ·
+**Future work** — clean the slide text extracted from PDFs (a few odd line breaks) · a pilot with real students ·  a live evaluation of Rafiq layer 2 (built, see the December 2026 update) with a free language model ·
 CSRF tokens, secret rotation and backups · import the official student list (code, name, national ID) · LTI 1.3 to open StudyMate inside Moodle and
 university single sign-on · PostgreSQL, own domain and a phone app (PWA) · neural search as default and monthly retraining on real questions ·
 a licence per faculty.
 
-## 11. Every function of the website
+## 12. Every function of the website
 
-### 11.1 Methodology: how every function is built
+### 12.1 Methodology: how every function is built
 Every function of Masar was built with the same six steps, which is why all pages behave alike and why every function is covered by the automatic tests.
 
 | Step | What happens |
@@ -421,7 +494,7 @@ Principles: answers only from the course material · small explainable models ·
 
 *Figure 13.16: Masar: the data dashboard*
 
-### 11.2 Who is responsible for what
+### 12.2 Who is responsible for what
 
 | Role | Responsible for | Cannot do |
 |---|---|---|
@@ -433,7 +506,7 @@ Principles: answers only from the course material · small explainable models ·
 
 Every staff action is written to the audit trail with time and person.
 
-### 11.3 Student functions
+### 12.3 Student functions
 
 | Function | How it works |
 |---|---|
@@ -452,7 +525,7 @@ Every staff action is written to the audit trail with time and person.
 | Account | register with the university code; 5 tries then a 15-minute lock; forgot password by e-mail; profile photo; EN / AR; dark mode |
 | Personal backup | download a copy of his own data at any time; one automatic copy a day (last 7 kept) |
 
-### 11.4 The exams function in detail
+### 12.4 The exams function in detail
 
 <p align="center"><img src="assets/report/f11_1.jpg" width="760"></p>
 
@@ -470,7 +543,7 @@ Every staff action is written to the audit trail with time and person.
 | Grade | choice questions by the key (option index, so independent of the language); essays: the better of keywords (≥ 0.7 / ≥ 0.4) and similarity |
 | Doctor view | all attempts, one attempt in detail, export to Excel / CSV; scheduled exams in the course calendar |
 
-### 11.5 Doctor functions
+### 12.5 Doctor functions
 
 | Function | How it works |
 |---|---|
@@ -482,7 +555,7 @@ Every staff action is written to the audit trail with time and person.
 | Announcements · Students | message to all students of a course (notification); student list with search, export and delete |
 | Badges · Chat · FAQ | his own badges for his students; answer chats; add help questions |
 
-### 11.6 Administrator functions
+### 12.6 Administrator functions
 
 | Function | How it works |
 |---|---|
@@ -495,7 +568,7 @@ Every staff action is written to the audit trail with time and person.
 | Danger zone | sentence → choice → 10-second warning → security code → deletion after 3 h or 24 h, cancellable |
 | Site backups | daily site copy (last 7) + manual copies (last 5); download, delete, restore with the admin password |
 
-### 11.7 Functions that run automatically
+### 12.7 Functions that run automatically
 
 | Function | When |
 |---|---|
@@ -508,16 +581,16 @@ Every staff action is written to the audit trail with time and person.
 | Spaced reviews · badges | weak topics come back after 1, 3, 7 days; badges computed from the log |
 | Auto-evaluation | after each upload: Top-1 / Top-3 / MRR and the off-topic test |
 
-## 12. Organization of the work
+## 13. Organization of the work
 
-### 12.1 Areas of work
+### 13.1 Areas of work
 
 | Area | Main responsibility |
 |---|---|
 | Lead and architecture | the idea, system architecture, back end and AI models, deployment, integration and review of every change |
 | Course data | lecture material, question banks, topics and prerequisites |
 | Front end | CSS design kit, Arabic and dark mode, page layouts |
-| Testing and evaluation | test questions, off-topic sets, result tables, the 113 automatic tests |
+| Testing and evaluation | test questions, off-topic sets, result tables, the 238 automatic tests |
 | Documentation | report, README, help texts and user guide |
 | Presentation and user test | presentation, demo video and the real-user test protocol |
 
@@ -525,7 +598,7 @@ Every staff action is written to the audit trail with time and person.
 
 **Stages of the interface:** V1 plain Flask (9 Nov) → V2 Arabic right-to-left and dark mode (9 Nov) → design study, "Edu" look chosen (9 Nov) → V4 Edu dashboard design (11–12 Nov) → V6 one CSS design kit with line icons (14 Nov) → V8–V10 polish, phone layout, dark-mode contrast (14–16 Nov) → V11 Masar identity, Indigo Route palette and logo on all 56 pages (16 Nov).
 
-### 12.2 Phases
+### 13.2 Phases
 
 <p align="center"><img src="assets/report/f3_2.jpg" width="560"></p>
 
@@ -542,18 +615,18 @@ Every staff action is written to the audit trail with time and person.
 | 2 · Prototype | 9 Nov | Flask V1: Ask, Practice, Progress, Evaluation; first deployment |
 | 3 · Multi-user system | 9–12 Nov | accounts, exams, Arabic, dark mode, Study Studio (V2–V4) |
 | 4 · Consolidation | 12–15 Nov | design kit, SQLite, Rafiq, data vault, backups (V5–V8) |
-| 5 · Scale and models | 15–16 Nov | 20 Mechatronics courses, stronger models, CNN + OCR, rename to Masar (V9–V11) |
+| 5 · Scale and models | 15–16 Nov | many Mechatronics courses (20 at the time), stronger models, CNN + OCR, rename to Masar (V9–V11) |
 | 6 · Delivery | 17–21 Nov | report, presentation, demo video, licence, final review |
 
-### 12.3 Working rules for every change
+### 13.3 Working rules for every change
 1. Make the change on the laptop in one small, separate step.
-2. Run the 113 automatic tests; nothing is published while a test fails.
+2. Run the 238 automatic tests; nothing is published while a test fails.
 3. Commit with a clear message and push to the private GitHub repository.
-4. Add a dated line (Cairo time) to the change log (§17).
+4. Record the change in the project notes.
 5. Update the live site and check the changed page.
 6. Update the documents that describe the change.
 
-### 12.4 How the code and data are organized (described, not published)
+### 13.4 How the code and data are organized (described, not published)
 
 | Part | What it holds |
 |---|---|
@@ -565,11 +638,11 @@ Every staff action is written to the audit trail with time and person.
 | one data folder per course | slides, passages, topics, question banks |
 | one model folder per course | the trained models of the course |
 | scripts and notebooks | build, train and evaluate; Google Colab notebooks |
-| tests | 113 automatic tests |
+| tests | 238 automatic tests |
 
 Three principles: pages never contain logic (a page checks access, calls a module and shows a template) · adding a course = one data folder + one automatic build, no code change · accounts, logs, uploads and secrets never enter the repository and are backed up daily by the site.
 
-## 13. Deployment: from the laptop to a live site
+## 14. Deployment: from the laptop to a live site
 
 **The path of the code:** develop and test on the laptop → push to a private GitHub repository → the server pulls it → users reach it over HTTPS at <https://ahmedhallawa.pythonanywhere.com>. Heavy training (the CNN) runs on Google Colab and only the trained files travel through GitHub. Private data and the licence key live only on the server.
 
@@ -581,7 +654,7 @@ Three principles: pages never contain logic (a page checks access, calls a modul
 
 *Figure 20.2: How one request is served on the server*
 
-### 13.1 Why GitHub
+### 14.1 Why GitHub
 
 | Reason | What it gives the project |
 |---|---|
@@ -592,7 +665,7 @@ Three principles: pages never contain logic (a page checks access, calls a modul
 | Privacy and ownership | private repository with a licence; the server reads it with a read-only token |
 | Documentation | README with a dated change log, screenshots and results; this public page |
 
-### 13.2 Choosing where to host
+### 14.2 Choosing where to host
 
 | Option | What happened | Decision |
 |---|---|---|
@@ -604,7 +677,7 @@ Three principles: pages never contain logic (a page checks access, calls a modul
 
 Rule: accounts, logs and exams must survive restarts, so a persistent disk is required.
 
-### 13.3 Setting up PythonAnywhere (seven steps)
+### 14.3 Setting up PythonAnywhere (seven steps)
 1. Clone the private repository in a Bash console (shallow clone, read-only token).
 2. Create a virtual environment with Python 3.10 and install the requirements.
 3. Web tab → *Add a new web app* → **Manual configuration** (the Flask quick-start template would create a new empty app; Masar already exists).
@@ -613,7 +686,7 @@ Rule: accounts, logs and exams must survive restarts, so a persistent disk is re
 6. Put the secrets on the server only: passwords, the secret key, the licence key.
 7. Reload → the site is live with HTTPS.
 
-### 13.4 Running the live site
+### 14.4 Running the live site
 
 | Topic | How it is handled |
 |---|---|
@@ -624,7 +697,7 @@ Rule: accounts, logs and exams must survive restarts, so a persistent disk is re
 | Data safety | daily automatic site backup + 5 manual; restore from the admin page; SQLite backup API |
 | Keeping it alive | free plan: "Run until 1 month from today" pressed monthly; error and server logs on the Web tab |
 
-### 13.5 Deployment problems and how they were solved
+### 14.5 Deployment problems and how they were solved
 
 | Problem | Solution |
 |---|---|
@@ -636,24 +709,22 @@ Rule: accounts, logs and exams must survive restarts, so a persistent disk is re
 | browser kept old CSS after an update | Reload + hard refresh (Ctrl + Shift + R) |
 | no outgoing internet on the free plan (neural model download) | neural search made optional; TF-IDF stays the default |
 
-## 14. Results files in this repository
+## 15. Results files in this repository
 
 | Folder | What it holds |
 |---|---|
-| [results/&lt;CODE&gt;/](results/) (20 courses) | `training_metrics.json` (accuracy, macro-F1, cross-validation of Naive Bayes, Logistic Regression and the ensemble, search Top-1 / Top-3), `auto_metrics.json` (automatic evaluation of the four search methods and the off-topic test), confusion matrices (`confusion_matrix_nb.png`, `_logreg.png`, `_ens.png`) and `per_class_f1.png` |
+| [results/&lt;CODE&gt;/](results/) (CTRL, ROBO, EPLC, DLOG, CIRC) | `training_metrics.json` (accuracy, macro-F1, cross-validation of Naive Bayes, Logistic Regression and the ensemble, search Top-1 / Top-3), `auto_metrics.json` (automatic evaluation of the four search methods and the off-topic test), confusion matrices (`confusion_matrix_nb.png`, `_logreg.png`, `_ens.png`) and `per_class_f1.png` |
 | [results/image_model/](results/image_model/) | accuracy chart, confusion matrices (CNN only and CNN + OCR) and `metrics.json` of the image model |
-| [results/mechatronics_summary.png](results/mechatronics_summary.png) · `.json` | accuracy of all twenty courses side by side |
 | [results/AI_course/](results/AI_course/) | results of the original Artificial Intelligence course (November report): metrics, confusion matrices, "Not found" threshold chart |
 | [screenshots/](screenshots/) | screenshots of the site (student, doctor, administrator, Arabic, dark mode, phone) and the workflow diagrams |
 | [assets/](assets/) | logo, workflow diagrams and the figures used in this page |
 
-<p align="center"><img src="results/mechatronics_summary.png" width="760"></p>
 
 <p align="center"><img src="results/image_model/accuracy.png" width="560"> <img src="results/CIRC/confusion_matrix_ens.png" width="380"></p>
 
 Course codes: AUTO Automotive Engineering · AUTN Autonomous Systems · BIOM Biomechatronics · CTRL Control Systems · ROBO Robotics · SENA Sensors and Actuators · EPLC Embedded Systems and PLC · FLUD Fluid Mechanics · PELC Power Electronics · STAT Statics · DYNA Engineering Dynamics · STRM Strength of Materials · THRM Thermodynamics · HEAT Heat Transfer · MDSN Machine Design · CIRC Electric Circuits · EMCH Electrical Machines · DLOG Digital Logic Design · SIGS Signals and Systems · MCNC Manufacturing and CNC.
 
-## 15. The report in pictures
+## 16. The report in pictures
 
 Every figure of the technical report ([Masar_Report_V1.pdf](Masar_Report_V1.pdf)), with its caption and explanation, chapter by chapter. The images are in [assets/report/](assets/report/).
 
@@ -1197,7 +1268,7 @@ The study plan after the student set his exam date: each day lists the topics to
 **Figure 21.6:** Masar: course cards  
 The course cards of a student who follows several courses; the active course is highlighted and switching course changes the slides, models, exams and plan used on every page.
 
-## 16. Guide to the technical report (Masar_Report_V1.pdf, 140 pages)
+## 17. Guide to the technical report (Masar_Report_V1.pdf, 140 pages)
 
 The report explains everything above in depth, with real code, screenshots and results. Where to find each part:
 
@@ -1226,191 +1297,6 @@ The report explains everything above in depth, with real code, screenshots and r
 | 21 Conclusion and Future Work | 130 | conclusion, limitations, future work |
 | Appendices A–C | 133–138 | results of the twenty courses, further screens, glossary |
 | References | 139 | the sources, with links |
-
-## 17. Change log
-
-
-Every change of the project (private repository), newest first — date and time in Cairo time (UTC+2). 121 changes in total.
-
-### Thursday 10 December 2026
-
-| Time | Change |
-|---|---|
-| 20:00 | Project closed: December 2026 update section (Rafiq two layers, care space, safety evaluation, honest limits), overview video V3 with subtitles, docs/ folder (care model, AI model documentation, guard evaluation), care-space screenshots |
-
-### Saturday 21 November 2026
-
-| Time | Change |
-|---|---|
-| 21:10 | README corrected: one test count (113) everywhere, licence stated at the top, access and running note, data and models described as private, hosting line, contributions and contact section |
-| 21:15 | Public files renamed to version 1 (Masar_Report_V1, Masar_Presentation_V1, Masar_Demo_V1): V1 is the public edition, V2 the full edition in the private repository |
-| 21:00 | Public project page (this repository): version 1 of the report (140 pages), presentation (74 slides) and demo video (V1 = the public edition for LinkedIn and this page; V2 = the full edition in the private repository); results and screenshots folders; README extended with every website function, organization, deployment, results files and this change log |
-| 20:20 | Version 2 of the deliverables: Masar_Presentation_V2 (77 slides, Organization chapter, presenters on the dividers, new demo video), Masar_Report_V2 (.pdf/.docx, 140 pages, expanded Project Organization chapter, smaller explained figures) and Masar_Demo_V1.mp4 (computer + phone, 10:05); added next to the previous versions |
-| 16:40 | Final presentation (70 slides, 9 chapters, embedded demo video, animations; Rafiq, website functions, deployment) and technical report (157 pages: every function, Rafiq, organization, deployment, video link) |
-
-### Friday 20 November 2026
-
-| Time | Change |
-|---|---|
-| 19:35 | Licence: trial key for reviewers (3 launches, then "Trial finished"); the owner's permanent key is unchanged |
-| 19:20 | Repository reduced to the final deliverables: Masar_Report.pdf (English technical report), Masar_Presentation (.pptx/.pdf) and Masar_Demo.mp4; older reports, master files and guides removed; README brought up to date (history StudyMate → Masar, documents, rights) |
-| 18:50 | Technical report: colour figures, coloured code and tables, conclusion, team names, logos on the cover |
-| 18:30 | Demo video without the intro/outro text lines; presentation first and last slide show only the word مسار |
-| 18:19 | Put the Masar presentation (36 slides), the animated demo video (Ahmed Hallawa) and the Arabic report (67 pages) back in the repository |
-| 17:47 | Take the Masar video, presentation and second Arabic PDF out of the repository |
-| 17:19 | Masar presentation, second Arabic PDF in the Masar brand and the demo video (student, doctor, admin) |
-
-### Monday 16 November 2026
-
-| Time | Change |
-|---|---|
-| 15:17 | Masar (مسار): new name, logo and Indigo Route palette across the site; licence-key gate |
-| 15:07 | Twenty courses, stronger models (87.7 %), image model CNN + OCR (90 % of 140 lectures), Rafiq conversations page, visitors paging, UI fixes, licence and authorship |
-| 13:15 | Put back the AI-course files the test run had rewritten (passages, index, metrics) |
-| 13:15 | Exam countdown, exams close by themselves at time-up, studio quiz topped up from the question bank, daily backups for the site and every user |
-| 12:47 | MAIN.md: master file of the whole project, with its Arabic illustrated PDF (docs/StudyMate_MAIN_AR.pdf) |
-
-### Sunday 15 November 2026
-
-| Time | Change |
-|---|---|
-| 20:57 | README change log: date and time only (Cairo time), the change is added before each commit |
-| 20:57 | README: change log with the date and time of every change (Cairo time) |
-| 20:11 | Seven Mechatronics courses with their training data, models and results; full README |
-| 19:41 | My files in the Study Studio; the assistant is now called Rafiq |
-| 19:21 | Header menus open above the page bars; the assistant keeps its conversation |
-
-### Saturday 14 November 2026
-
-| Time | Change |
-|---|---|
-| 20:12 | Logs move from Excel to SQLite; chat assistant (layer 1, free intent router) |
-| 14:50 | Site visitors page (main admin): the 'Total site visits' card opens who visits — phone / tablet / laptop, system, browser, IP, country (inside or outside Egypt) and internet provider from the offline GeoIP2Fast database, busiest hours and the latest visits with search |
-| 14:28 | Start page: no 'Please sign in' message just for opening it; the message shows only when Sign in is pressed with empty fields |
-| 14:11 | Design pass over the whole site: line icons for badges, notifications and quick search; one field style (Ask, chat, support, activity log, date and link fields); readable activity log; one empty-state block; quiz answers with letters and right/wrong animation; button ripple, card lift and sliding tab background; layout fixes (calendar month, studio list, header, one back button, phone cards) |
-| 13:37 | One look for the whole site: line icons instead of emoji, one search field (icon, clear button), one drop-down style, one chip/tab style for filters and tabs |
-| 03:17 | Danger zone: schedule the deletion of chosen data or the whole site (sentence, choice, 10-second warning, security code, 3/24 h waiting period, cancel, closed page) |
-
-### Friday 13 November 2026
-
-| Time | Change |
-|---|---|
-| 14:49 | Data vault: entry only from the main admin's profile; person page with summary, course filter, tabs and icons; course filter on the people list |
-
-### Thursday 12 November 2026
-
-| Time | Change |
-|---|---|
-| 20:49 | Data vault (main admin only, own password): every person with his account, activity, chats and all uploaded files; Excel per person and for all; copies of photo questions kept |
-| 20:30 | Ask with a photo: OCR (Tesseract, EN+AR) turns a picture of the question into text for the search and classifier |
-| 20:10 | Final report PDF (docs/StudyMate_Final_Report.pdf), presentation numbers updated, old reports archived |
-| 20:05 | Help page title key; ignore runtime json files |
-| 20:02 | Data card: new dataset sizes; ignore slide image cache |
-| 20:01 | Weekly report: even course tiles, 2x2 totals on phones |
-| 19:56 | Back arrow, weekly report dashboard per course/doctor, direct Colab upload; bigger test sets, student query variants, more labelled questions, leak-free threshold tuning |
-| 19:48 | Register: required university code, hints only when rule broken, mandatory doctor department shown to admin |
-| 19:41 | Admin can delete registered students (one or many) with all their data |
-| 18:57 | Register steps (student/doctor), doctor requests, chat requests + block, no guest, select-all perms, badge creator, editable threshold |
-| 18:40 | Saved questions, study plan, announcements, weekly report and admin activity log |
-| 11:53 | Move the privacy/who-can-sign-in note from the login page to Help |
-| 11:35 | Clear message when the password is left empty on sign-in |
-| 11:19 | Simpler login page and responsive layout for phone, tablet and laptop |
-| 11:08 | Balanced admin/doctor home like the student home, centred menu in the bar for everyone |
-| 11:04 | Read ticks in chat, doctor username, registered users list to make admins |
-| 10:57 | Consistency pass: opaque sticky bar, styled file pickers, no chat suggestions, cleaner staff chip, login polish |
-| 10:49 | Auto-pick best search model, chat files + close chat, one-row top bar, remove language tooltip and exam count |
-| 10:42 | Admins tab with name/username/password/permissions, tabs stay in the Content page, trio cards on admin home |
-| 10:28 | Login page fits the window; cache CSS/JS for a week with a version stamp |
-| 10:22 | Staff UI: calendar in the right column, only Support inbox button, themed language menu, Exams/Badges/Doctors as Content tabs (no numbers), course menu on Data page; remove stray test course data/MUL9 |
-| 10:16 | Slide results: drop repeated header/footer, slide pictures, structured text, best sentence with show more, grouping and quick answer |
-| 10:06 | Admin bar: search replaces Badges, language dropdown, calendar only on home as a large card, separate Admins card |
-| 09:54 | Limit the Calm Academic design to the top bar only |
-| 09:53 | Calm Academic look site-wide: Inter type, labelled pill nav with SVG icons, search pill, softer cards and buttons |
-| 09:36 | Keep the hidden models page out of the quick search |
-| 09:36 | Top-bar quick search, remove students icon from the bar, remove doctors/students export links and the dice icon |
-| 09:29 | True/false detection, question-type counts, upload progress bar, new login page, confusion matrix for automatic evaluation, admins card, message buttons |
-| 09:08 | Read text inside slide pictures (OCR), import Colab notebook results on the models page, improvement advice |
-| 02:44 | Doctor insights: unanswered questions, spaced-repetition reviews, students who need attention (daily notice + remind) |
-| 02:33 | Report: formal text-only cover, abstract, detailed contents, conclusion, appendices and references |
-| 02:25 | Professional project report (English for submission, Arabic copy) with screenshots, workflows and permissions |
-| 02:07 | Add Arabic project report (PDF) |
-| 02:05 | README with screenshots, DEPLOY and HANDOVER guides |
-| 02:02 | Optional free neural search method (fastembed, graceful fallback to Hybrid) |
-| 01:59 | Studio: remove slide deck, unify tile icons; course dropdown with icons (title only); floating Help on every page (public read, staff-only add) |
-| 01:54 | Add Colab notebooks: search-model training/evaluation and lecture-image recognition (with executed outputs) |
-| 01:45 | Slate-blue palette, auto-evaluation of search models, questions follow-up, videos in Studio, live clock; stop tracking logs.xlsx |
-| 01:18 | Studio shelf (quiz, mind map, slide deck + exams/progress/materials), slide preview, Help page with editable FAQ, My courses in nav, hidden password-protected AI models page, remove home tiles |
-| 00:34 | Studio: tidy mind map, stacked listen notes with EN/AR voice, practice merged into quiz, Exams/Progress/Materials moved into Studio hub |
-| 00:23 | Ready exam option, search-method explanations, Cairo date, remove all courses, delete account with password |
-| 00:13 | Study Studio: one student tab with a summary report, flashcards, quick quiz, terms table (+Excel), concept map, infographic, revision slides (+PPTX) and read-aloud, all built from the lecture slides |
-
-### Wednesday 11 November 2026
-
-| Time | Change |
-|---|---|
-| 23:51 | Opening the site link from outside (typed address, bookmark, shared link) always asks for a sign-in |
-| 23:43 | Exams: "delete the question bank" moved from the Questions tab to Settings |
-| 23:41 | Chat: direct messages on the site (by username), doctor/student Message button opens a chat, unread badge and notification |
-| 23:37 | Remove "My account" tab from the Content page (password lives in the profile) |
-| 23:32 | Header exit button reads "Exit" followed by the signed-in name |
-| 23:20 | Course picker on the Content and Exams pages (admin and doctors) |
-| 23:17 | Exam settings reduced to two times: multiple choice and true/false (2-option questions); essay settings removed from the page |
-| 23:15 | Exam-finished notifications no longer open the student's attempt (privacy) |
-| 23:11 | Content page restructured into Lectures / Courses / Maintenance / Account tabs (admin and doctors) |
-| 23:07 | Exams page adapts to the uploaded questions: no essay chip, essay settings only when essay questions exist |
-| 23:04 | Home shortcut tiles (admin/doctor and student) in a single row on every screen size |
-| 23:01 | Exams page restructured into Questions / Settings / Results tabs (admin and doctors) |
-| 22:58 | Evaluation page is for the main admin only (hidden from doctors) |
-| 22:43 | Course codes list: uploaded courses fill in names, new courses join the list, import button |
-| 22:37 | Main admin can change own password from the profile; no support button for the admin |
-| 22:28 | Admin/doctor badges page, custom badges with notifications, purge-logs on course delete |
-| 22:14 | Delete any course (even AI / all of them); course-code dropdown fed by an Excel list the admin uploads; no-courses page |
-| 22:05 | Badges (25, days/streak/questions/practice/topics/exams/habits) with page, nav icon and bell notices; mistakes review mode; roomier header |
-| 21:43 | Remove the footer line everywhere and the main-admin password note from the profile page |
-| 21:37 | Eye button on every password field; generated password fills the fields (shown) instead of a separate line |
-| 21:34 | Admin password reset from the support inbox (shown once, works at once, unlocks); icon tooltips on hover |
-| 21:28 | Nav icons: click shows an animated tooltip (name + what it does), AR/EN |
-| 21:24 | Forgot password: strong random password e-mailed with the login-details template (Brevo/Resend/SMTP), saved only after sending |
-| 21:14 | Strong password generator (trigram language model + secrets) on register and profile pages |
-| 21:07 | Login: 5 tries per account with support pop-up (EN/AR); support icon + message form; admin support inbox |
-| 20:54 | Semantic search (LSA) and hybrid TF-IDF+LSA, selectable on Ask page and compared in Evaluation |
-| 18:12 | Remove the course drop-down from the top bar; students switch course with chips on their home page |
-| 18:01 | Add calendar with exam scheduling, notifications bell, profile page with photo, doctors and courses pages; reorder admin cards |
-| 17:39 | Remove page lag: async visit logging, cached Excel reads, faster fade-in, no hover-expanding nav, no web-font import |
-| 17:24 | Admin/doctor home page: doctors, students, traffic, courses (doctor: courses, students, exams, questions); students card shows per-course breakdown |
-| 17:11 | Admin/doctor: delete several lectures (or all) of a course in one step |
-| 17:08 | Doctors sheet section: English only (table headers, title, notes) |
-| 17:02 | Edu theme: light dashboard UI, capsule icon nav, new student home (activity chart, profile ring, week calendar, study plan) |
-| 16:52 | Students choose their courses; each doctor sees only his own students; site-wide UI polish |
-| 16:42 | Student home dashboard, UI polish, exams: live language, essay similarity grading, results history |
-| 16:28 | Fix the new exam parser test |
-| 16:28 | Exams: ignore PDF headers/footers, accept an answer-key-only file |
-| 16:13 | Accounts (username/password, register, forgot, remember me), exams, Arabic translation, materials, admin exports |
-| 15:58 | Admin: hide Google Sheet connection card until key file or SHEET_SYNC=1 |
-
-### Tuesday 10 November 2026
-
-| Time | Change |
-|---|---|
-| 00:50 | Doctors: random password, own password change, private Google Sheet sync (admin only) |
-
-### Monday 09 November 2026
-
-| Time | Change |
-|---|---|
-| 19:45 | Data card: glossary count |
-| 19:41 | README and presentation outline: final version |
-| 19:37 | Start page: type directly in the course field to search |
-| 19:30 | Start page: course picker is a searchable drop-down |
-| 19:25 | Doctor accounts with private codes, per-doctor courses and data, course search drop-down |
-| 19:19 | Remove course name next to the site name in the header |
-| 19:07 | Merge Lecturer and Admin into one Admin area; hide student pages while in Admin |
-| 18:57 | Admin: upload several lecture PDFs at once |
-| 17:32 | Admin: delete lecture / delete course; search-method hint on the Ask page |
-| 17:06 | Add Automotive Engineering course, guest mode, lecturer-only evaluation, admin help |
-| 16:42 | Reset logs.xlsx (empty, with the course column) |
-| 16:42 | Arabic/English interface, dark mode, multi-course support |
-| 16:10 | StudyMate: course study assistant (Flask) + Render deploy config |
 
 ## 18. Ownership
 
