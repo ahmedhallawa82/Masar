@@ -19,6 +19,18 @@ This repository is the **project description** — what was built, how it works,
 | [screenshots/](screenshots/) | screenshots of the site and the workflow diagrams |
 | [LICENSE](LICENSE) · [AUTHORS.md](AUTHORS.md) · [CITATION.cff](CITATION.cff) | ownership, author and how to cite |
 
+## Update — December 2026 (project closed)
+
+The project is complete and closed. Since version 1 (21 November) three things were added:
+
+- **Rafiq (رفيق) became a two-layer agent.** Layer 0 is a rule-based care layer that runs first and never calls a model (crisis and distress wording in Arabic, English and Franco-Arabic). Layer 1 is a text classifier (TF-IDF + logistic regression, 16 intents) trained **only on real public datasets** — about 180,000 messages — with 76.2 % accuracy and macro-F1 0.80 on a held-out set. Layer 2 is an optional language-model agent that can only use tools the signed-in user is allowed to use, and a guard checks every request and answer. Details: [docs/CARE_MODEL.md](docs/CARE_MODEL.md) and [docs/AI_MODEL_DOCUMENTATION.md](docs/AI_MODEL_DOCUMENTATION.md).
+- **Care space for students** — a private tab where a student can talk about stress, send anonymous feedback, and be pointed to the university counselling unit; crisis messages never go to a language model.
+- **Safety evaluation** — 111 hand-written cases (privacy guard, crisis rules, intent routing). All pass after fixing five misses found on the first run; this is a regression check on our own sets, **not** an accuracy estimate. See [docs/AGENT_GUARDS_EVAL.md](docs/AGENT_GUARDS_EVAL.md).
+
+**Overview video (4 min 31 s, English narration):** [Masar_Overview_Video_V3.mp4](Masar_Overview_Video_V3.mp4) with subtitles [.srt](Masar_Overview_Video_V3.srt). Screens: [screenshots/c01…c05](screenshots/).
+
+**Honest limits at closing:** no pilot with real students yet; storage is JSON + SQLite on free hosting; slide search is weaker on paraphrased questions; the Egyptian-dialect sample is small; the language-model layer was not evaluated with a live model; counsellor e-mail and session reminders are not built. The live site now serves five courses (CTRL, ROBO, EPLC, DLOG, CIRC); the tables below describe version 1 with twenty.
+
 ## What the project is made of
 
 Masar is a complete web product, not a single model. It has seven parts that work together:
@@ -380,7 +392,7 @@ Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.
 the bank questions are written by the course team, real student questions may be harder · the image CNN needs more pictures ·
 Rafiq layer 1 understands page requests, not free conversation · free hosting limits memory and outgoing connections.
 
-**Future work** — Rafiq layer 2 with a free language model (Groq / Gemini) answering only from retrieved slides with sources ·
+**Future work** — a live evaluation of Rafiq layer 2 (built, see the December 2026 update) with a free language model ·
 CSRF tokens, secret rotation and backups · import the official student list (code, name, national ID) · LTI 1.3 to open StudyMate inside Moodle and
 university single sign-on · PostgreSQL, own domain and a phone app (PWA) · neural search as default and monthly retraining on real questions ·
 a licence per faculty.
@@ -1219,6 +1231,12 @@ The report explains everything above in depth, with real code, screenshots and r
 
 
 Every change of the project (private repository), newest first — date and time in Cairo time (UTC+2). 121 changes in total.
+
+### Thursday 10 December 2026
+
+| Time | Change |
+|---|---|
+| 20:00 | Project closed: December 2026 update section (Rafiq two layers, care space, safety evaluation, honest limits), overview video V3 with subtitles, docs/ folder (care model, AI model documentation, guard evaluation), care-space screenshots |
 
 ### Saturday 21 November 2026
 
