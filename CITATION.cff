@@ -4,7 +4,7 @@ message: "If you refer to this work, cite it as below. Any use beyond reading ne
 type: software
 authors:
   - family-names: "Hallawa"
-    given-names: "Ahmed Esam Yahia"
+    given-names: "Ahmed"
 repository: "https://github.com/pikachu8240/Masar"
 url: "https://ahmedhallawa.pythonanywhere.com"
 license-url: "https://github.com/pikachu8240/Masar/blob/main/LICENSE"

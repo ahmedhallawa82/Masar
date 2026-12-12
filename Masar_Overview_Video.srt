@@ -1,0 +1,588 @@
+1
+00:00:00,350 --> 00:00:01,238
+This is Masar.
+
+2
+00:00:01,238 --> 00:00:10,504
+A study platform led by Rafiq, an AI agent that helps students study, helps doctors see who needs help, and connects stressed students to a human.
+
+3
+00:00:11,404 --> 00:00:15,421
+Students study alone at night with questions nobody can answer.
+
+4
+00:00:15,421 --> 00:00:18,737
+Doctors only discover who is struggling at the exam.
+
+5
+00:00:18,737 --> 00:00:21,415
+Students under stress rarely ask for help.
+
+6
+00:00:21,415 --> 00:00:25,688
+And generic chatbots answer from the internet, not from the course.
+
+7
+00:00:25,688 --> 00:00:28,876
+Masar answers only from the course's own lectures.
+
+8
+00:00:29,776 --> 00:00:32,705
+Masar has three workflows, one for each role:
+
+9
+00:00:32,705 --> 00:00:35,243
+the student, the doctor, and the admin.
+
+10
+00:00:35,243 --> 00:00:37,456
+Each role sees only its own space.
+
+11
+00:00:38,233 --> 00:00:40,061
+Meet Rafiq, the heart of Masar.
+
+12
+00:00:40,061 --> 00:00:44,425
+Rafiq is on every page, and understands English, Arabic and Franco-Arabic.
+
+13
+00:00:44,425 --> 00:00:51,442
+It answers from the slides with the source, builds study plans, makes quizzes, sets reminders and writes to the doctor.
+
+14
+00:00:51,442 --> 00:00:56,159
+For doctors, it notices who is falling behind and drafts a message for approval.
+
+15
+00:00:56,159 --> 00:00:59,933
+And when a student sounds stressed, it connects them to a human.
+
+16
+00:00:59,933 --> 00:01:03,471
+Rafiq works in three layers, which the next minutes explain.
+
+17
+00:01:04,627 --> 00:01:13,521
+The student signs in with a university code, chooses courses, then asks, practises, uses the study studio, and takes timed exams.
+
+18
+00:01:13,521 --> 00:01:15,934
+Every answer feeds a mastery model.
+
+19
+00:01:16,834 --> 00:01:23,575
+The home page shows the weekly activity, the overall level, an exam countdown, and the topics to study next.
+
+20
+00:01:24,475 --> 00:01:26,059
+Ask in Arabic or English.
+
+21
+00:01:26,059 --> 00:01:31,129
+The answer comes only from the course slides, with the lecture and slide number.
+
+22
+00:01:31,129 --> 00:01:35,249
+If the slides do not cover it, Masar says so instead of guessing.
+
+23
+00:01:36,149 --> 00:01:40,029
+Practice questions come with hints and feed a mastery model:
+
+24
+00:01:40,029 --> 00:01:42,423
+red, amber, or green for every topic.
+
+25
+00:01:42,423 --> 00:01:48,308
+It decides what to study next, and brings weak topics back after one, three and seven days.
+
+26
+00:01:49,209 --> 00:01:55,886
+A private Care tab lets a student talk to Rafiq about stress, and book a one-hour session with a human counsellor.
+
+27
+00:01:56,786 --> 00:01:59,357
+The doctor works only on their own courses:
+
+28
+00:01:59,357 --> 00:02:04,679
+class data, students who need attention, and the drafts that Rafiq prepares for approval.
+
+29
+00:02:05,579 --> 00:02:13,707
+The data page shows the weakest topics, the mastery of every topic, and the students who need attention, with one click to remind them.
+
+30
+00:02:14,607 --> 00:02:20,538
+The admin manages courses, lectures, question banks, doctors, permissions, and the AI settings.
+
+31
+00:02:21,438 --> 00:02:27,966
+The care admin sees who wrote, what is urgent, and the booked sessions, with the student's own words and private notes.
+
+32
+00:02:28,704 --> 00:02:37,557
+The student home page gathers everything in one place: the weekly activity, the overall level, an exam countdown, and the study plan for today.
+
+33
+00:02:38,557 --> 00:02:42,169
+In Ask, the student types a question in English or Arabic.
+
+34
+00:02:42,169 --> 00:02:49,331
+Masar detects the lecture, shows a quick answer, and lists the best slides, each with its lecture and slide number.
+
+35
+00:02:50,331 --> 00:02:57,144
+If the course does not cover a question, Masar says it was not found in the course instead of inventing an answer.
+
+36
+00:02:57,144 --> 00:02:58,757
+That is the not-found gate.
+
+37
+00:02:59,757 --> 00:03:03,246
+Practice gives questions from the bank, with up to two hints.
+
+38
+00:03:03,246 --> 00:03:06,392
+Every answer updates the student's level in that topic.
+
+39
+00:03:07,392 --> 00:03:13,365
+Progress shows the level of every topic as red, amber or green, and suggests what to study next.
+
+40
+00:03:14,365 --> 00:03:21,747
+Given the exam date, the study plan spreads the weakest topics over the days left, and keeps the last day for a full review.
+
+41
+00:03:22,747 --> 00:03:29,893
+The Study Studio builds flash cards, quizzes, mind maps and summaries for any lecture, directly from the slides.
+
+42
+00:03:30,893 --> 00:03:39,320
+In My files, the student uploads their own notes or a photo, and Masar builds the same study tools from them and compares them with the course.
+
+43
+00:03:40,320 --> 00:03:47,829
+Exams use random questions from the bank, with a timer, autosave and automatic grading, and the mistakes are explained.
+
+44
+00:03:48,829 --> 00:03:55,187
+Goals let a student set a target level by a date, and Masar compares the real progress with a straight line to it.
+
+45
+00:03:56,187 --> 00:04:03,547
+Badges reward streaks and milestones, such as the first question or ten days in a row, and doctors can create their own.
+
+46
+00:04:04,547 --> 00:04:08,121
+In My courses, the student chooses which courses to follow.
+
+47
+00:04:08,121 --> 00:04:12,483
+Level, exam date and weak topics are tracked separately for each course.
+
+48
+00:04:13,483 --> 00:04:18,581
+The calendar collects exams, announcements and the study sessions of the plan in one place.
+
+49
+00:04:19,581 --> 00:04:23,891
+Chat lets students and doctors talk to each other directly, and send files.
+
+50
+00:04:25,581 --> 00:04:31,597
+The Care tab is a private place to talk to Rafiq about stress, and to book a session with a human counsellor.
+
+51
+00:04:32,597 --> 00:04:33,764
+Now the Care option.
+
+52
+00:04:33,764 --> 00:04:38,021
+Here a student writes, in English or Franco-Arabic, that they feel tired.
+
+53
+00:04:38,021 --> 00:04:39,246
+Rafiq does not guess.
+
+54
+00:04:39,246 --> 00:04:43,270
+It first asks what is wrong: are you unwell, or is it something else?
+
+55
+00:04:43,270 --> 00:04:48,168
+The student answers that they are sick and cannot come to the control exam tomorrow.
+
+56
+00:04:48,168 --> 00:04:55,808
+This time Rafiq understands an excuse, so it writes to the course doctor on the student's behalf, and shows the exact text it sent.
+
+57
+00:04:56,808 --> 00:05:06,040
+On the doctor's side, the excuse arrives in Chat, labelled as sent by Rafiq on behalf of the student, with the course and the original words.
+
+58
+00:05:06,040 --> 00:05:09,052
+The doctor is notified and can reply directly.
+
+59
+00:05:09,052 --> 00:05:14,813
+To protect doctors, Rafiq sends at most three excuses an hour and suppresses duplicates.
+
+60
+00:05:15,813 --> 00:05:18,528
+A student can also book a human counsellor.
+
+61
+00:05:18,528 --> 00:05:28,375
+Sessions run Sunday to Thursday, nine to two, sixty minutes each, fourteen days ahead, one student per slot, with at most two upcoming sessions per student.
+
+62
+00:05:28,375 --> 00:05:31,152
+The care administrator can change the hours.
+
+63
+00:05:32,152 --> 00:05:42,140
+The care administrator sees the numbers at a glance: students who wrote to care, urgent cases, categories such as emotional, academic and health, and booked sessions.
+
+64
+00:05:42,140 --> 00:05:46,893
+Every case can be marked as handled, and private notes stay with the care team.
+
+65
+00:05:47,893 --> 00:05:54,015
+Below, the case log lists every message with its category, the student, the course and the time.
+
+66
+00:05:54,015 --> 00:06:02,751
+If a message suggests a crisis, Rafiq answers warmly, gives the hotline numbers, and alerts the care team and the course doctors at once.
+
+67
+00:06:02,751 --> 00:06:05,365
+A human always marks the case as handled.
+
+68
+00:06:06,365 --> 00:06:08,285
+What works, and what does not.
+
+69
+00:06:08,285 --> 00:06:21,019
+Works: layer zero reads every message first, with rules and no AI; crises get a warm reply, the hotline and an alert; tired leads to a question and then to the doctor; booking and the dashboard work.
+
+70
+00:06:21,019 --> 00:06:40,728
+Does not work yet: a vague message such as just tired only gets a question back; in the main chat widget, stress is not answered like in the Care tab; the twenty-minute memory can merge two unrelated messages; there are no counsellor e-mails or reminders yet; and it has never been tested with real students.
+
+71
+00:06:40,728 --> 00:06:45,143
+Masar is a first line of support, not a replacement for a counsellor.
+
+72
+00:06:46,143 --> 00:06:48,893
+This is Rafiq answering on the running site.
+
+73
+00:06:48,893 --> 00:06:52,581
+First, a request for the exams: Rafiq opens the right page.
+
+74
+00:06:52,581 --> 00:07:01,206
+Second, a message in Franco-Arabic that is not a page request, and a question outside the course, are not answered from general knowledge.
+
+75
+00:07:01,206 --> 00:07:03,831
+Rafiq offers to search the slides instead.
+
+76
+00:07:03,831 --> 00:07:10,143
+Third, a student in distress gets a caring answer, the hotline numbers, and the care team is alerted.
+
+77
+00:07:11,143 --> 00:07:15,986
+The doctor sees only their own courses: students, exam attempts, and a calendar.
+
+78
+00:07:17,143 --> 00:07:22,818
+The students page lists every student of the course with their levels, and lets the doctor send a message.
+
+79
+00:07:23,818 --> 00:07:30,026
+The data page shows the most asked topics, the lowest scores, and the questions the course could not answer.
+
+80
+00:07:31,026 --> 00:07:36,125
+Early warning lists students who are falling behind, so the doctor can act before the exam.
+
+81
+00:07:37,125 --> 00:07:40,416
+Rafiq at work shows what the agent noticed and drafted.
+
+82
+00:07:40,416 --> 00:07:43,887
+Nothing is sent to a student until the doctor approves it.
+
+83
+00:07:44,887 --> 00:07:49,645
+Exam management holds the question bank, the settings, and the students' results.
+
+84
+00:07:50,887 --> 00:07:55,666
+Announcements reach every student of the course as a notification on their home page.
+
+85
+00:07:56,887 --> 00:08:01,516
+The care administrator sees urgent cases, booked sessions and private notes.
+
+86
+00:08:01,516 --> 00:08:04,013
+Nothing leaves this page without a human.
+
+87
+00:08:05,013 --> 00:08:07,935
+The main administrator sees the whole site at a glance.
+
+88
+00:08:11,013 --> 00:08:13,491
+Doctors register and wait for approval.
+
+89
+00:08:13,491 --> 00:08:16,986
+Only the main administrator can approve or reject them.
+
+90
+00:08:17,986 --> 00:08:24,151
+All courses, with their lectures, slides and exam questions, can be opened and managed from one list.
+
+91
+00:08:25,151 --> 00:08:30,015
+Sub-administrators get exactly the permissions they need, chosen from a list of nine.
+
+92
+00:08:31,151 --> 00:08:41,669
+The AI models page, behind a second password, shows how every model works and how well it performs, and holds the switch and the limits for Rafiq's language-model layer.
+
+93
+00:08:42,669 --> 00:08:50,647
+Every conversation with Rafiq is kept for the administrator, together with the messages Rafiq did not understand, so the model can be taught.
+
+94
+00:08:51,647 --> 00:08:56,255
+The activity log records every administrator action: who did what, and when.
+
+95
+00:08:57,647 --> 00:09:03,855
+Daily backups of everything outside Git can be downloaded, or put back with the administrator's password.
+
+96
+00:09:04,855 --> 00:09:06,707
+The same site works on a phone.
+
+97
+00:09:06,707 --> 00:09:14,114
+The home page, asking a question with the answer taken only from the slides, and practice with hints all fit a small screen.
+
+98
+00:09:15,114 --> 00:09:19,317
+The study plan, the Study Studio and timed exams run on the phone too.
+
+99
+00:09:21,114 --> 00:09:26,647
+The whole interface switches to Arabic, right to left, and to dark mode, with one tap.
+
+100
+00:09:26,647 --> 00:09:29,221
+And Rafiq is one tap away on every page.
+
+101
+00:09:30,221 --> 00:09:31,909
+Masar also has a dark mode.
+
+102
+00:09:31,909 --> 00:09:38,789
+One tap on the moon button in the header switches the whole site, and the choice is remembered in the browser.
+
+103
+00:09:38,789 --> 00:09:42,166
+On a first visit, the site follows the device setting.
+
+104
+00:09:42,166 --> 00:09:44,855
+This is the student home page in dark mode.
+
+105
+00:09:45,855 --> 00:09:47,472
+The Ask page in dark mode.
+
+106
+00:09:47,472 --> 00:09:59,039
+The quick answer, the detected topic, and the list of slides with their lecture and slide numbers keep the same layout, with the contrast chosen so that text stays easy to read at night.
+
+107
+00:10:00,039 --> 00:10:05,906
+Practice in dark mode: the question, the answer box, the hint buttons, and the topic list on the right.
+
+108
+00:10:06,906 --> 00:10:08,325
+Progress in dark mode.
+
+109
+00:10:08,325 --> 00:10:14,842
+Every topic keeps its red, amber or green bar, so the student can see at a glance what to study next.
+
+110
+00:10:15,842 --> 00:10:23,970
+The study plan in dark mode, with the exam countdown, the weakest topics first, and the day before the exam kept for a full review.
+
+111
+00:10:24,970 --> 00:10:29,855
+Even the Care tab works in dark mode, which matters for students who study late at night.
+
+112
+00:10:30,970 --> 00:10:38,607
+And the doctor's data page in dark mode: most asked topics, the lowest scores, and the questions the course could not answer.
+
+113
+00:10:39,802 --> 00:10:41,567
+Now the most important part:
+
+114
+00:10:41,567 --> 00:10:42,638
+Rafiq, the agent.
+
+115
+00:10:42,638 --> 00:10:49,509
+Every message passes through up to three layers, and guard rules check the answer before the student sees it.
+
+116
+00:10:50,409 --> 00:10:55,251
+Layer zero is a set of fixed care rules, written for English, Arabic and Franco.
+
+117
+00:10:55,251 --> 00:10:58,761
+It runs first, on every message, with no model and no key.
+
+118
+00:10:58,761 --> 00:11:06,085
+If a student writes something that shows real risk, it alerts the care team and the course doctors and shows the hotline.
+
+119
+00:11:06,085 --> 00:11:07,840
+An excuse goes to the doctor.
+
+120
+00:11:07,840 --> 00:11:10,988
+Distress gets a warm reply and the counselling unit.
+
+121
+00:11:10,988 --> 00:11:13,833
+Safety never depends on a service being online.
+
+122
+00:11:14,733 --> 00:11:27,259
+Layer one is a text model that we trained ourselves, with sixteen classes, on about one hundred eighty thousand real messages from public datasets, in English and Arabic, plus phrases the admin teaches it.
+
+123
+00:11:27,259 --> 00:11:29,459
+With no API key, it acts on its own:
+
+124
+00:11:29,459 --> 00:11:37,647
+it sets reminders and exam dates, creates quizzes and study plans, messages the doctor, and finds the lecture that explains a concept.
+
+125
+00:11:37,647 --> 00:11:41,314
+It reaches seventy six percent accuracy on unseen test data.
+
+126
+00:11:42,214 --> 00:11:46,456
+Students often write Arabic in Latin letters, which we call Franco.
+
+127
+00:11:46,456 --> 00:11:52,027
+Rafiq converts it to Arabic first, then understands it, so chat style writing works too.
+
+128
+00:11:52,927 --> 00:11:56,623
+Layer two is an LLM agent, switched on with an API key:
+
+129
+00:11:56,623 --> 00:11:59,310
+any open AI compatible model, or Claude.
+
+130
+00:11:59,310 --> 00:12:00,788
+It does not just chat.
+
+131
+00:12:00,788 --> 00:12:07,171
+It plans, calls a tool, reads the result, and plans again, as a tutor, a planner, or a monitor.
+
+132
+00:12:07,171 --> 00:12:08,112
+It has limits:
+
+133
+00:12:08,112 --> 00:12:14,495
+steps, a daily limit and a budget, it cannot change grades, and if it fails, layer one answers.
+
+134
+00:12:15,395 --> 00:12:17,971
+For doctors, three agents work together.
+
+135
+00:12:17,971 --> 00:12:26,151
+A monitor finds students who are falling behind, a planner builds each one a recovery plan, and a writer drafts a kind message.
+
+136
+00:12:26,151 --> 00:12:28,985
+The doctor approves before anything is sent.
+
+137
+00:12:29,885 --> 00:12:32,926
+After the model answers, guard rules check it.
+
+138
+00:12:32,926 --> 00:12:36,694
+A content answer must cite a slide, otherwise it becomes:
+
+139
+00:12:36,694 --> 00:12:37,355
+not found.
+
+140
+00:12:37,355 --> 00:12:40,462
+A student can never see another student's data.
+
+141
+00:12:40,462 --> 00:12:43,239
+And if layer two fails, layer one answers.
+
+142
+00:12:44,139 --> 00:12:45,779
+We measured what we built.
+
+143
+00:12:45,779 --> 00:12:52,526
+Two hundred thirty eight automated tests pass, and our safety rules pass all one hundred eleven test cases.
+
+144
+00:12:52,526 --> 00:12:58,454
+Masar serves five mechatronics courses today, and a staged plan takes it to many universities.
+
+145
+00:12:59,354 --> 00:13:00,758
+Thank you for watching.
+
+146
+00:13:00,758 --> 00:13:01,124
+Masar:
+
+147
+00:13:01,124 --> 00:13:07,717
+an agent that helps students study, notices who is struggling, and connects them to a human when it matters.
+
