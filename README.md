@@ -907,6 +907,8 @@ The numbers are the same in this page, in the report, in the presentation and in
 
 Masar is the work of **Ahmed Hallawa** — idea, design, development, data preparation, models and documents. All rights reserved. The source code and the site's data are private. The documents in this repository may be read; copying, publishing or reusing them or the project's name and logo needs the author's written permission. See [LICENSE](LICENSE).
 
+**To ask for permission** (copying, reusing, publishing, or a trial key for the live site), write to **Ahmed Hallawa** at [ahmedhallawa@ieee.org](mailto:ahmedhallawa@ieee.org), or through [LinkedIn](https://www.linkedin.com/in/ahmedhallawa82/) or [GitHub](https://github.com/ahmedhallawa82).
+
 ## 18. Contact and contributions
 
 This is a showcase of a finished project, so contributions to this repository are not accepted. Any reuse of the work needs the author's written permission (see section 17).
