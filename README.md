@@ -187,30 +187,114 @@ The whole build (reading the lecture and question-bank files, training, evaluati
 ### 3.0b The equations behind the models
 
 **Search**
-* TF-IDF weight of word *t* in slide *d*: `w(t,d) = tf(t,d) · ( ln((1+N)/(1+df(t))) + 1 )`, with *N* slides and *df(t)* slides containing *t*.
-* Similarity of question *q* and slide *d* (cosine): `sim(q,d) = (q · d) / (‖q‖ · ‖d‖)`.
-* BM25: `score(q,d) = Σ_t IDF(t) · f(t,d)·(k₁+1) / ( f(t,d) + k₁·(1 − b + b·|d|/avgdl) )` — long slides do not win just by repeating words.
-* LSA: the TF-IDF matrix is factorised `X ≈ U_k Σ_k V_kᵀ`; each slide and question becomes a *k*-dimensional vector, so words that appear in similar slides end up close.
-* Hybrid: `score = 0.5 · sim_TFIDF + 0.5 · sim_LSA`.
+* TF-IDF weight of word *t* in slide *d*: 
+
+$$
+w(t,d)=\mathrm{tf}(t,d)\cdot\left(\ln\frac{1+N}{1+\mathrm{df}(t)}+1\right)
+$$
+
+with $N$ slides and $\mathrm{df}(t)$ the number of slides containing $t$.
+* Similarity of question *q* and slide *d* (cosine): 
+
+$$
+\mathrm{sim}(q,d)=\frac{\mathbf{q}\cdot\mathbf{d}}{\lVert\mathbf{q}\rVert\,\lVert\mathbf{d}\rVert}
+$$
+
+
+* BM25: 
+
+$$
+\mathrm{score}(q,d)=\sum_{t\in q}\mathrm{IDF}(t)\cdot\frac{f(t,d)\,(k_1+1)}{f(t,d)+k_1\left(1-b+b\,\frac{|d|}{\mathrm{avgdl}}\right)}
+$$
+
+Long slides do not win just by repeating words.
+* LSA: the TF-IDF matrix is factorised 
+
+$$
+X\approx U_k\,\Sigma_k\,V_k^{\top}
+$$
+
+ each slide and question becomes a *k*-dimensional vector, so words that appear in similar slides end up close.
+* Hybrid: 
+
+$$
+\mathrm{score}=0.5\cdot\mathrm{sim}_{\text{TF-IDF}}+0.5\cdot\mathrm{sim}_{\text{LSA}}
+$$
+
+
 * "Not found" gate: answer only if `max_d sim(q,d) ≥ θ` **and** `coverage(q) ≥ c`, where coverage is the share of the question's content words that exist anywhere in the course.
-* Topic re-ranking: `score′(d) = score(d) · (1 + w · P(topic(d) | q))`.
+* Topic re-ranking: 
+
+$$
+\mathrm{score}'(d)=\mathrm{score}(d)\cdot\bigl(1+w\cdot P(\mathrm{topic}(d)\mid q)\bigr)
+$$
+
+
 
 **Topic classifier**
-* Naive Bayes: `ŷ = argmax_y [ log P(y) + Σ_i x_i · log P(w_i | y) ]` with Laplace smoothing.
-* Logistic regression (softmax): `P(y=k | x) = exp(w_k·x + b_k) / Σ_j exp(w_j·x + b_j)`, trained by minimising the cross-entropy `L = −Σ log P(y_true | x)` plus an L2 penalty `λ‖w‖²` (a smaller *C* means a larger λ).
-* Soft-vote ensemble: `P(y|x) = ½ · P_NB(y|x) + ½ · P_LR(y|x)`; the kept model is chosen by 5-fold cross-validation on training questions only.
-* Metrics: `accuracy = correct / total`; `F1 = 2PR / (P+R)`; **macro-F1** is the mean of F1 over the classes, so a small class counts as much as a big one.
+* Naive Bayes: 
+
+$$
+\hat y=\arg\max_y\Bigl[\log P(y)+\sum_i x_i\,\log P(w_i\mid y)\Bigr]
+$$
+
+with Laplace smoothing.
+* Logistic regression (softmax): 
+
+$$
+P(y=k\mid x)=\frac{e^{\,w_k\cdot x+b_k}}{\sum_j e^{\,w_j\cdot x+b_j}}
+$$
+
+trained by minimising the cross-entropy
+
+$$
+L=-\sum \log P(y_{\text{true}}\mid x)+\lambda\lVert w\rVert^2
+$$
+
+where the second term is an L2 penalty (a smaller $C$ means a larger $\lambda$).
+* Soft-vote ensemble: 
+
+$$
+P(y\mid x)=\frac{1}{2}\,P_{\mathrm{NB}}(y\mid x)+\frac{1}{2}\,P_{\mathrm{LR}}(y\mid x)
+$$
+
+The kept model is chosen by 5-fold cross-validation on training questions only.
+* Metrics: 
+
+$$
+\mathrm{accuracy}=\frac{\text{correct}}{\text{total}},\qquad F_1=\frac{2PR}{P+R},\qquad \text{macro-}F_1=\frac{1}{K}\sum_{k=1}^{K}F_{1,k}
+$$
+
+**Macro-F1** is the mean of F1 over the classes, so a small class counts as much as a big one.
 
 **Student model and planning**
-* Level per topic: `m ← m + 0.35 · (outcome − m)`, outcome = 1 / 0.7 / 0.4 / 0 for correct without a hint / with one hint / with two hints / wrong.
-* Semester priority: `priority = (1 − average level) · (1 + 10 / days_left)`.
+* Level per topic: 
+
+$$
+m\leftarrow m+0.35\,(\mathrm{outcome}-m)
+$$
+
+where the outcome is 1 / 0.7 / 0.4 / 0 for correct without a hint / with one hint / with two hints / wrong.
+* Semester priority: 
+
+$$
+\mathrm{priority}=(1-\text{average level})\cdot\left(1+\frac{10}{\text{days left}}\right)
+$$
+
+
 * Spaced review after 1, 3 and 7 days.
 
 **Image model (CNN + OCR)**
 * **MobileNetV2** is a convolutional neural network built from *inverted residual blocks* whose convolutions are *depthwise separable*: a per-channel 3×3 convolution followed by a 1×1 convolution that mixes channels. This costs about 8–9× fewer multiplications than a normal 3×3 convolution, which is why it is small enough for a laptop or phone. We use its ImageNet weights as a frozen feature extractor ("transfer learning").
-* On top of it a small new head is trained: **global average pooling** (`z_c = (1/HW) Σ_{x,y} F_c(x,y)`) → **dropout** (random units switched off while training to avoid over-fitting) → **softmax** over the classes, minimising the cross-entropy above. Training images are randomly flipped, rotated, zoomed and brightened (data augmentation).
-* Why the CNN alone is weak here: every slide shares one template, so the picture carries mostly layout, not meaning. **OCR** (Tesseract) reads the *words* in the photo, and a text classifier gives `P(course) · P(lecture | course)`.
-* **Fusion:** `log p = log p_text + 0.1 · log p_CNN`; the weight 0.1 was chosen on validation photos. Result on 420 unseen phone-like photos: **93.6 % course, 90.0 % lecture**.
+* On top of it a small new head is trained: **global average pooling** ($z_c=\frac{1}{HW}\sum_{x,y}F_c(x,y)$) → **dropout** (random units switched off while training to avoid over-fitting) → **softmax** over the classes, minimising the cross-entropy above. Training images are randomly flipped, rotated, zoomed and brightened (data augmentation).
+* Why the CNN alone is weak here: every slide shares one template, so the picture carries mostly layout, not meaning. **OCR** (Tesseract) reads the *words* in the photo, and a text classifier gives $P(\text{course})\cdot P(\text{lecture}\mid\text{course})$.
+* **Fusion:** 
+
+$$
+\log p=\log p_{\text{text}}+0.1\cdot\log p_{\text{CNN}}
+$$
+
+The weight 0.1 was chosen on validation photos. Result on 420 unseen phone-like photos: **93.6 % course, 90.0 % lecture**.
 
 **Rafiq layer 1:** the same TF-IDF + logistic-regression recipe with 16 classes; a message is acted on automatically only when the top probability is above a confidence threshold, and the crisis threshold is 0.6.
 
@@ -317,7 +401,13 @@ A list of patterns in Arabic, English and Franco (for example "I want to end my 
 * **Nineteen tools, each permission-checked by role:** search the slides, student's levels, exam date, build/save plans, add calendar events, generate and grade a quiz, Study Studio items, read the text of a photo, recognise a slide photo, class levels and early-warning for doctors, propose an alert, write to the doctor, wellbeing support, open a page. A student's agent can only see **his own** data.
 * **Guards (`agent/guard.py`).** Course content comes **only** from the slides, always with the source (lecture and slide number); if the search finds nothing, Rafiq says "Not found in the course" instead of using the model's own knowledge. Requests about another student ("how did my colleague do?") are refused. A low-confidence photo gets a request for a clearer one. A student who sounds sad or hopeless is routed to the care function first.
 * **Daily autopilot.** Once a day Rafiq observes each registered student (level, days without activity, exam date, goal), decides with plain written rules, sends a private study nudge or congratulation to that student only, and escalates to the doctor as a **draft waiting for approval** when a human is needed. Every decision is logged with what Rafiq saw and why. Nudges respect quiet hours and are limited to one per two days.
-* **Semester planner.** `priority(course) = weakness × urgency`, where weakness = 1 − average level and urgency = 1 + 10 / days-left (an exam in 2 days weighs 6×, in 20 days 1.5×); a course just picked loses 40 % of its priority for the next pick, so days mix courses, and the day before an exam is a full review.
+* **Semester planner.** 
+
+$$
+\mathrm{priority}(\text{course})=\text{weakness}\times\text{urgency},\quad \text{weakness}=1-\text{average level},\quad \text{urgency}=1+\frac{10}{\text{days left}}
+$$
+
+An exam in 2 days weighs 6×, in 20 days 1.5×); a course just picked loses 40 % of its priority for the next pick, so days mix courses, and the day before an exam is a full review.
 * **Status at closing.** Layer 2 is fully built and covered by automatic tests, but it has **not been evaluated with a live model** (no API key was available for the final test). The site works completely without it.
 
 ### 4.5 Care space and anonymous feedback
@@ -472,27 +562,40 @@ More screens of the main administrator (visitors, content, evaluation, exams, ba
 
 ## 8. Architecture and technology
 
-```
-Browser (Jinja2 pages, one CSS design kit, small JS)  ──►  Flask app (app.py: routes, roles, permissions, i18n EN/AR)
-                                                               │
-         ┌───────────────┬───────────────┬────────────────┬────┴──────────┬───────────────────┐
-     core/search     core/classifier  core/mastery    core/exams       core/assistant      core/myfiles …
-   (TF-IDF, BM25,    (NB / LR topic)  (levels, study  (banks, random   (Rafiq intent        (student files)
-    LSA, gate)                         next, reviews)  exams, grading)  router)
-         │
-   data/<CODE>/ (slides, banks, topics) · models/<CODE>/ (joblib) · logs.db (SQLite) · data/*.json (accounts, chat …)
+Masar is one Flask application with **one small module per feature**. The browser talks to the Flask app; the app routes every request through the role and permission checks, and the modules read and write the course data, the trained models and the logs.
+
+```mermaid
+flowchart LR
+    B["<b>Browser</b><br/>Jinja2 pages · one CSS design kit<br/>small JavaScript · Arabic RTL · dark mode"] --> F["<b>Flask app</b> (app.py)<br/>about 140 routes · roles and permissions<br/>English / Arabic"]
+    F --> S["core/search<br/>TF-IDF · BM25 · LSA · gate"]
+    F --> C["core/classifier<br/>Naive Bayes · Logistic Regression"]
+    F --> M["core/mastery<br/>levels · study next · reviews"]
+    F --> E["core/exams<br/>banks · random exams · grading"]
+    F --> R["Rafiq<br/>care rules · NLU · quick actions · agent"]
+    F --> X["core/studio · core/myfiles<br/>study aids · student files"]
+    S --> D[("data/&lt;CODE&gt;/<br/>slides · banks · topics")]
+    C --> MD[("models/&lt;CODE&gt;/<br/>joblib")]
+    M --> L[("logs.db (SQLite)<br/>accounts · chat · JSON")]
+    E --> D
+    R --> L
 ```
 
-| Layer | Tools |
-|---|---|
-| Web | Python 3, Flask, Jinja2, HTML, CSS (one design kit, RTL), JavaScript |
-| Machine learning | scikit-learn, rank_bm25, joblib, fastembed (optional) |
-| Documents and images | pdftotext / pypdf, Pillow, Tesseract OCR, python-docx, python-pptx, openpyxl, pandas |
-| Deep learning | TensorFlow / Keras, MobileNetV2 (Google Colab) |
-| Storage | SQLite (`logs.db`, imported once from the old `logs.xlsx`), JSON files, joblib models |
-| Monitoring | GeoIP2Fast (offline) |
-| Quality | pytest (238 automatic tests), Playwright screenshots |
-| Hosting | source code on a private GitHub repository → PythonAnywhere |
+### Technology stack
+
+Each tool was chosen to run on a free host, to be easy to explain, and to need no paid service.
+
+| Layer | Tools | What they do in Masar |
+|---|---|---|
+| **Web** | Python 3, Flask, Jinja2, HTML, CSS (one design kit, right to left), JavaScript | the pages, the routes, the roles and permissions, English and Arabic, light and dark themes |
+| **Machine learning** | scikit-learn, rank_bm25, joblib, fastembed (optional) | TF-IDF, BM25 and LSA search; Naive Bayes and Logistic Regression classifiers; the Rafiq understanding model; saved models |
+| **Deep learning** | TensorFlow / Keras, MobileNetV2 (trained on Google Colab) | the image model that recognises the course and lecture of a slide photo |
+| **Documents and images** | pdftotext / pypdf, Pillow, Tesseract OCR, python-docx, python-pptx, openpyxl, pandas | reading lectures and question banks, OCR of photos, exports |
+| **Storage** | SQLite (`logs.db`, imported once from the old `logs.xlsx`), JSON files, joblib models | the activity log, accounts, chat, settings and the trained models |
+| **Monitoring** | GeoIP2Fast (offline) | the site visitors page, with no external service |
+| **Quality** | pytest (238 automatic tests), Playwright | automatic tests, the 70-page crawl and the screenshots |
+| **Hosting** | source code on a private GitHub repository → PythonAnywhere | the live site, updated with `git pull` and a reload |
+
+**Design choices that follow from this stack:** heavy training (the CNN) is done on Google Colab and only the trained text models run on the free host; every course has its own models, so any course with slides and a question bank can be added; and the site never depends on a paid AI service, because Rafiq's layers 0 and 1 work with no key.
 
 ## 9. Problems met and how they were solved
 
