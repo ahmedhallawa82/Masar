@@ -49,7 +49,7 @@ Choose what interests you:
 | File | What it is |
 |---|---|
 | [Masar_Technical_Report.pdf](Masar_Technical_Report.pdf) | the full technical report (about 150 pages, Times New Roman 12 pt, 1.5 line spacing, with bookmarks): requirements, the data, every AI model with its algorithm and results, Rafiq and the Care option, every page of the site with an explained figure, architecture, security, testing, organization of the work, deployment, limitations |
-| [Masar_Presentation.pptx](Masar_Presentation.pptx) | the presentation: 84 slides in 8 chapters (the idea, workflows, Rafiq, AI models, Care, site tour, engineering, organization and results) |
+| [Masar_Presentation.pptx](Masar_Presentation.pptx) | the presentation: 85 slides in 8 chapters (the idea, workflows, Rafiq, AI models, Care, site tour, engineering, organization and results) |
 | [Masar_Overview_Video.mp4](Masar_Overview_Video.mp4) · [subtitles](Masar_Overview_Video.srt) | the 13-minute English overview video |
 | [results/](results/) | training and evaluation results of the five courses, the first AI course and the image model: metrics (JSON) and confusion matrices (§15) |
 | [docs/](docs/) | Rafiq care/understanding model analysis, AI-model documentation and the safety evaluation of Rafiq's guards |
