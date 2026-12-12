@@ -18,6 +18,17 @@ This repository is the **project description** — what was built, how it works,
 
 **[▶ Play the full overview video (13 minutes, English, with subtitles)](Masar_Overview_Video.mp4)** — it plays inside GitHub; no download is needed. It shows the three workflows, every page of the site (also in dark mode), the three layers of Rafiq, the AI models and the Care option.
 
+**Chapters** — each clip plays inside GitHub (click the picture, then the play button):
+
+| | Clip | Length |
+|---|---|---|
+| [![](videos/01_idea_and_three_workflows.gif)](videos/01_idea_and_three_workflows.mp4) | **1 · The idea and the three workflows** — the problem, the student, the doctor and the administrator | 1:04 |
+| [![](videos/02_student_workflow.gif)](videos/02_student_workflow.mp4) | **2 · The student workflow** — Ask, the "Not found" gate, Practice, Progress, study plan, Study Studio, exams, goals, calendar, chat | 3:28 |
+| [![](videos/03_care_option.gif)](videos/03_care_option.mp4) | **3 · The Care option** — "I'm tired", the excuse to the doctor, counsellor booking, the care dashboard, what works and what does not | 2:14 |
+| [![](videos/04_rafiq_in_action_doctor_admin.gif)](videos/04_rafiq_in_action_doctor_admin.mp4) | **4 · Rafiq in action, the doctor and the administrator** | 2:18 |
+| [![](videos/05_phone_arabic_dark_mode.gif)](videos/05_phone_arabic_dark_mode.mp4) | **5 · Phone, Arabic and dark mode** — the same site on a phone, right to left, and in dark colours | 1:35 |
+| [![](videos/06_rafiq_three_layers.gif)](videos/06_rafiq_three_layers.mp4) | **6 · Rafiq, the agent, in three layers** — care rules, the trained model, the LLM agent and the guard rules; the results | 2:21 |
+
 ## The files
 
 | File | What it is |
@@ -68,8 +79,9 @@ Masar is a complete web product, not a single model. It has seven parts that wor
 13. [Organization of the work](#13-organization-of-the-work)
 14. [Deployment: from the laptop to a live site](#14-deployment-from-the-laptop-to-a-live-site)
 15. [Results files in this repository](#15-results-files-in-this-repository)
-16. [Ownership](#16-ownership)
-17. [Contact and contributions](#17-contact-and-contributions)
+16. [The final result](#16-the-final-result)
+17. [Ownership](#17-ownership)
+18. [Contact and contributions](#18-contact-and-contributions)
 
 ---
 
@@ -417,34 +429,40 @@ How Rafiq answers a message:
 ### Student
 | Home | Ask — answer found, with lecture and slide |
 |---|---|
-| ![](screenshots/tour/t01_student_home.jpg) | ![](screenshots/tour/t02_ask_found.jpg) |
+| ![](screenshots/hq/light_student_home.jpg) | ![](screenshots/hq/light_student_ask_found.jpg) |
 | **Ask — "Not found in the course"** | **Ask in Arabic** |
-| ![](screenshots/tour/t03_ask_notfound.jpg) | ![](screenshots/tour/t04_ask_arabic.jpg) |
+| ![](screenshots/hq/light_student_ask_notfound.jpg) | ![](screenshots/hq/light_student_ask_arabic.jpg) |
 | **Practice with hints** | **Progress — level per topic** |
-| ![](screenshots/tour/t05_practice.jpg) | ![](screenshots/tour/t06_progress.jpg) |
+| ![](screenshots/hq/light_student_practice.jpg) | ![](screenshots/hq/light_student_progress.jpg) |
 | **Study plan until the exam** | **Study Studio** |
-| ![](screenshots/tour/t07_plan.jpg) | ![](screenshots/tour/t08_studio.jpg) |
+| ![](screenshots/hq/light_student_plan.jpg) | ![](screenshots/hq/light_student_studio.jpg) |
 | **Courses** | **Care tab** |
-| ![](screenshots/tour/t09_courses.jpg) | ![](screenshots/tour/t10_care_tab.jpg) |
+| ![](screenshots/hq/light_student_courses.jpg) | ![](screenshots/hq/light_student_care_tab.jpg) |
 | **Calendar** | **On a phone** |
-| ![](screenshots/tour/t11_calendar.jpg) | ![](screenshots/tour/t14_mobile_home.jpg) |
+| ![](screenshots/hq/light_student_calendar.jpg) | ![](screenshots/tour/t14_mobile_home.jpg) |
 
 ### Doctor and care administrator
 | Doctor — data of his course | Doctor — his students |
 |---|---|
-| ![](screenshots/tour/t16_doctor_dashboard.jpg) | ![](screenshots/tour/t17_doctor_students.jpg) |
+| ![](screenshots/hq/light_doctor_dashboard.jpg) | ![](screenshots/hq/light_doctor_students.jpg) |
 | **Doctor — evaluation** | **Care administrator — care cases and booked sessions** |
-| ![](screenshots/tour/t18_doctor_eval.jpg) | ![](screenshots/tour/t19_care_dashboard.jpg) |
+| ![](screenshots/hq/light_doctor_eval.jpg) | ![](screenshots/hq/light_care_dashboard.jpg) |
 
-### Dark mode and phone
+### Dark mode
 
-| Student home (dark) | Ask (dark) |
+Masar has a complete dark theme. A **moon button in the header** switches the whole site between light and dark in one tap; the choice is **remembered in the browser** (per device), and on a first visit the site **follows the device setting**. It covers every page for every role: students, doctors, the care administrator and the main administrator, on a computer and on a phone. Colours are chosen so that text keeps a strong contrast, and the red / amber / green level bars, charts and the Rafiq window keep their meaning in both themes. It matters for students who study late at night.
+
+| Home | Ask — answer with the lecture and slide |
 |---|---|
-| ![](screenshots/dark/student_home.jpg) | ![](screenshots/dark/student_ask.jpg) |
-| **Study plan (dark)** | **Care (dark)** |
-| ![](screenshots/dark/student_plan.jpg) | ![](screenshots/dark/student_wellbeing.jpg) |
+| ![](screenshots/hq/dark_student_home.jpg) | ![](screenshots/hq/dark_student_ask_found.jpg) |
+| **Progress — level per topic** | **Study Studio** |
+| ![](screenshots/hq/dark_student_progress.jpg) | ![](screenshots/hq/dark_student_studio.jpg) |
+| **Study plan** | **Care tab — talk to Rafiq and book a counsellor** |
+| ![](screenshots/hq/dark_student_plan.jpg) | ![](screenshots/hq/dark_student_care_tab.jpg) |
+| **Doctor — data of the course** | **Care administrator — cases and sessions** |
+| ![](screenshots/hq/dark_doctor_dashboard.jpg) | ![](screenshots/hq/dark_care_dashboard.jpg) |
 
-The whole site, including the doctor's pages, can run in a dark palette; the choice is remembered in the browser.
+### Phone and Arabic
 
 | Home | Ask | Practice | Arabic (right to left) | Dark | Rafiq |
 |---|---|---|---|---|---|
@@ -766,12 +784,28 @@ Rule: accounts, logs and exams must survive restarts, so a persistent disk is re
 
 Course codes: AUTO Automotive Engineering · AUTN Autonomous Systems · BIOM Biomechatronics · CTRL Control Systems · ROBO Robotics · SENA Sensors and Actuators · EPLC Embedded Systems and PLC · FLUD Fluid Mechanics · PELC Power Electronics · STAT Statics · DYNA Engineering Dynamics · STRM Strength of Materials · THRM Thermodynamics · HEAT Heat Transfer · MDSN Machine Design · CIRC Electric Circuits · EMCH Electrical Machines · DLOG Digital Logic Design · SIGS Signals and Systems · MCNC Manufacturing and CNC.
 
-## 16. Ownership
+## 16. The final result
+
+**This repository is the final result of Masar.** The website described here is the finished website: five courses, three roles plus the care administrator, the three-layer agent Rafiq with the Care option, the text and image models, exams, the Study Studio, Arabic and dark mode, and the tools for security, monitoring and backups. The project is **complete and closed**: there is no further development planned, and nothing in this description is a promise of a future feature (the limits and the ideas for later are listed honestly in section 11 and in the Care limits of section 4.7).
+
+What you can check, and where:
+
+| You want to see | Look at |
+|---|---|
+| the whole project in 13 minutes | [the overview video](Masar_Overview_Video.mp4), or one of the six chapter clips above |
+| every algorithm, equation, result and figure | [the technical report](Masar_Technical_Report.pdf) and sections 3 and 4 of this page |
+| the project as slides | [the presentation](Masar_Presentation.pptx) |
+| what every page looks like | the screenshots in section 7 (light, dark, phone) |
+| the measured results | [results/](results/) and [docs/](docs/) |
+
+The numbers are the same in this page, in the report, in the presentation and in the video: 5 courses · 35 lectures · 525 slides · 2,100 questions · 238 automatic tests passed · a crawl of 70 pages with four roles with no error · topic classifier 87.6 % · search Top-1 77.9 % · off-topic questions refused 93 of 100 · Rafiq layer 1 76.2 % on unseen messages.
+
+## 17. Ownership
 
 Masar is the work of **Ahmed Hallawa** — idea, design, development, data preparation, models and documents. All rights reserved. The source code and the site's data are private. The documents in this repository may be read; copying, publishing or reusing them or the project's name and logo needs the author's written permission. See [LICENSE](LICENSE).
 
-## 17. Contact and contributions
+## 18. Contact and contributions
 
-This is a showcase of a finished project, so contributions to this repository are not accepted. Any reuse of the work needs the author's written permission (see section 16).
+This is a showcase of a finished project, so contributions to this repository are not accepted. Any reuse of the work needs the author's written permission (see section 17).
 
 **Ahmed Hallawa** · [ahmedhallawa@ieee.org](mailto:ahmedhallawa@ieee.org) · [LinkedIn](https://www.linkedin.com/in/ahmedhallawa82/) · [GitHub](https://github.com/ahmedhallawa82)
