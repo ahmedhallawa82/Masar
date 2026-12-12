@@ -1,6 +1,6 @@
 # Masar · مسار — Course Study Assistant
 
-<img src="assets/masar_logo.svg" alt="Masar" width="300">
+<p align="center"><img src="assets/banner.png" alt="Masar: answers only from the course, a human stays in the loop" width="100%"></p>
 
 **Author and owner:** Ahmed Hallawa · © 2026, all rights reserved · **Licence:** view only, not open source (see [LICENSE](LICENSE)) · **Live site:** <https://ahmedhallawa.pythonanywhere.com>
 
@@ -11,6 +11,21 @@ This repository is the **project description** — what was built, how it works,
 **Status (December 2026): the project is finished and closed.** The live site serves **five courses** (Control Systems, Robotics, Embedded Systems and PLC, Digital Logic Design, Electric Circuits). This repository is the final, complete description of the project: everything below, the technical report, the presentation and the video describe the same system, with the same numbers. Rafiq is a **three-layer agent**; section 4 explains it in full, including the **Care** option and where it stops working.
 
 **Access and running:** the source code is private and is not published here, so there are no install steps in this repository. The live site starts only with a licence key: without one it shows the licence notice. Reviewers who need to try it can ask the author for a trial key.
+
+## Start here
+
+Choose what interests you:
+
+| If you are… | Read or watch | Where |
+|---|---|---|
+| **in a hurry** | the 13-minute video, or the numbers in section 16 | [Watch the project](#watch-the-project) · [section 16](#16-the-final-result) |
+| **a student** | what the site does for you: Ask, Practice, Progress, plan, Study Studio, exams, Care | [section 5](#5-features) · [section 7](#7-site-tour-and-test-run-10-december-2026) |
+| **a lecturer** | the doctor's pages: data, early warning, exams, Rafiq's drafts that you approve | [section 5](#5-features) · [section 6](#6-workflows) |
+| **interested in the AI** | the models, equations, results and how Rafiq works in three layers | [section 3](#3-ai-models-and-results) · [section 4](#4-rafiq--the-complete-explanation) |
+| **interested in student well-being** | the Care option: how it works and where it stops | [section 4.7](#47-the-care-option-in-practice) |
+| **a developer** | architecture, technology, security, testing, deployment | [sections 8, 10 and 14](#8-architecture-and-technology) |
+| **checking the honesty of the claims** | limitations, problems met, what was not tested | [sections 9 and 11](#11-limitations-and-future-work) |
+| **new to the terms** (TF-IDF, CNN, RAG…) | the glossary | [Glossary](#glossary) |
 
 ## Watch the project
 
@@ -82,6 +97,8 @@ Masar is a complete web product, not a single model. It has seven parts that wor
 16. [The final result](#16-the-final-result)
 17. [Ownership](#17-ownership)
 18. [Contact and contributions](#18-contact-and-contributions)
+
+Also: [Glossary](#glossary) · [Frequently asked questions](#frequently-asked-questions)
 
 ---
 
@@ -746,6 +763,8 @@ Every staff action is written to the audit trail with time and person.
 
 ## 13. Organization of the work
 
+The history of the work (phases, versions, dates) is told in the [technical report](Masar_Technical_Report.pdf); this section keeps only who did what and how changes were made.
+
 ### 13.1 Areas of work
 
 | Area | Main responsibility |
@@ -757,31 +776,7 @@ Every staff action is written to the audit trail with time and person.
 | Documentation | report, README, help texts and user guide |
 | Presentation and user test | presentation, demo video and the real-user test protocol |
 
-**How the idea was built, step by step:** experiments with TF-IDF, BM25 and a topic classifier (early November) → a five-page Flask prototype (9 November) → the architecture (109 routes, 56 server modules, roles and 9 permission keys) → the AI models (search with index expansion, the "Not found" gate, the cross-validated topic classifier, the mastery model and plan, the CNN + OCR image model on Colab) → one data pipeline for all twenty courses → safety and ownership (hashed passwords, audit trail, vault, danger zone, backups, licence key) → deployment on PythonAnywhere.
-
-**Stages of the interface:** V1 plain Flask (9 Nov) → V2 Arabic right-to-left and dark mode (9 Nov) → design study, "Edu" look chosen (9 Nov) → V4 Edu dashboard design (11–12 Nov) → V6 one CSS design kit with line icons (14 Nov) → V8–V10 polish, phone layout, dark-mode contrast (14–16 Nov) → V11 Masar identity, Indigo Route palette and logo on all 56 pages (16 Nov).
-
-### 13.2 Phases
-
-<p align="center"><img src="assets/report/f3_2.jpg" width="560"></p>
-
-*Figure 3.2: Version 1: the Ask page with the detected topic and three slides*
-
-<p align="center"><img src="assets/report/f3_4.jpg" width="760"></p>
-
-*Figure 3.4: StudyMate (slate-blue palette): the student home page*
-
-
-| Phase | Dates (2026) | Output |
-|---|---|---|
-| 1 · Requirements and design | 9 Nov | requirements mapped to features; dashboard designs compared, "Edu" look chosen |
-| 2 · Prototype | 9 Nov | Flask V1: Ask, Practice, Progress, Evaluation; first deployment |
-| 3 · Multi-user system | 9–12 Nov | accounts, exams, Arabic, dark mode, Study Studio (V2–V4) |
-| 4 · Consolidation | 12–15 Nov | design kit, SQLite, Rafiq, data vault, backups (V5–V8) |
-| 5 · Scale and models | 15–16 Nov | many Mechatronics courses (20 at the time), stronger models, CNN + OCR, rename to Masar (V9–V11) |
-| 6 · Delivery | 17–21 Nov | report, presentation, demo video, licence, final review |
-
-### 13.3 Working rules for every change
+### 13.2 Working rules for every change
 1. Make the change on the laptop in one small, separate step.
 2. Run the 238 automatic tests; nothing is published while a test fails.
 3. Commit with a clear message and push to the private GitHub repository.
@@ -789,14 +784,14 @@ Every staff action is written to the audit trail with time and person.
 5. Update the live site and check the changed page.
 6. Update the documents that describe the change.
 
-### 13.4 How the code and data are organized (described, not published)
+### 13.3 How the code and data are organized (described, not published)
 
 | Part | What it holds |
 |---|---|
-| web application | page addresses (109), roles, permission keys, request guards |
+| web application | page addresses (about 140), roles, permission keys, request guards |
 | configuration | paths, list of courses, settings, time zone |
 | server modules (56) | search, classifier, mastery, plan, exams, studio, assistant (Rafiq), backup, vault, visitors, licence … |
-| page templates (56) | one base layout and shared parts |
+| page templates (68) | one base layout and shared parts |
 | static files | CSS design kit, icons, logo, model reports and charts |
 | one data folder per course | slides, passages, topics, question banks |
 | one model folder per course | the trained models of the course |
@@ -914,3 +909,45 @@ Masar is the work of **Ahmed Hallawa** — idea, design, development, data prepa
 This is a showcase of a finished project, so contributions to this repository are not accepted. Any reuse of the work needs the author's written permission (see section 17).
 
 **Ahmed Hallawa** · [ahmedhallawa@ieee.org](mailto:ahmedhallawa@ieee.org) · [LinkedIn](https://www.linkedin.com/in/ahmedhallawa82/) · [GitHub](https://github.com/ahmedhallawa82)
+
+## Glossary
+
+| Term | Meaning in this project |
+|---|---|
+| **Agent** | a program that plans, calls tools, reads the result and plans again, instead of only answering once. Rafiq's layer 2 is an agent. |
+| **API key** | a secret code that lets the site use an outside language model. Layers 0 and 1 of Rafiq need none. |
+| **BM25** | a classic ranking formula that scores slides by the words they share with the question, without favouring long slides. |
+| **CNN** | convolutional neural network, a model that learns from pictures. MobileNetV2 is the one used for slide photos. |
+| **Confusion matrix** | a table of what the model predicted against the truth; the diagonal is correct answers. |
+| **Cross-validation** | testing a model on several different splits of the training data to choose it without touching the unseen test data. |
+| **Franco** (Franco-Arabic) | Arabic written in Latin letters, for example "ana ta3ban". Rafiq converts it to Arabic first. |
+| **Gate ("Not found")** | the rule that refuses to answer when no slide is similar enough to the question. |
+| **Guard rules** | checks after the model answers: a content answer must cite a slide, a student never sees another student's data. |
+| **LLM** | large language model. Only the optional layer 2 uses one. |
+| **LSA** | latent semantic analysis, a way to place words that appear in similar slides close together. |
+| **Macro-F1** | the average F1 score over all classes, so small classes count as much as large ones. |
+| **Mastery** | the level of a student in a topic, from 0 to 1, updated after every practice answer. |
+| **OCR** | optical character recognition, reading the words in a photo. Tesseract is used. |
+| **RAG** | retrieval-augmented generation: find the relevant passages first, then answer only from them. Masar's answers come from retrieved slides. |
+| **TF-IDF** | a score that gives a word more weight when it is frequent in a slide and rare in the course. |
+| **Transfer learning** | starting from a model already trained on many images (ImageNet) and training only a small new part. |
+
+## Frequently asked questions
+
+**Does Masar need an API key or a paid AI service?** No. Search, the gate, practice, levels, plans, exams, the Study Studio, chat, the Care space and Rafiq's layers 0 and 1 run with no key. Only the optional layer 2 (the LLM agent) needs one, and it was not evaluated with a live model.
+
+**How does it avoid inventing answers?** The answer is taken from the course slides and shows the lecture and slide number. If no slide is similar enough, the gate says "Not found in the course". Off-topic questions were refused 93 times out of 100 in the test.
+
+**What happens when a student writes that they want to hurt themselves?** Layer 0 (fixed rules, no model) answers warmly, gives the hotline (16328) and the emergency number (123), and alerts the care team and the course doctors. A person must mark the case as handled. Rafiq gives no diagnosis. See section 4.7.
+
+**Does Rafiq write to doctors without the student knowing?** No. The student sees the exact text that was sent, and it is limited to 3 excuses an hour.
+
+**Why is the source code not published?** The code and the site's data belong to the author, and the data includes accounts and logs. This repository describes the project fully; the code is private under a view-only licence.
+
+**Is it tested on real students?** No. There has been no pilot. It was tested with automatic tests (238), a crawl of 70 pages with four roles, and hand-written safety cases (111). Care is a first line of support, not a replacement for a counsellor.
+
+**Can another course be added?** Yes. A course needs its lecture slides and a question bank; the models are trained automatically per course. Five example courses are on the site.
+
+**Does it work in Arabic and on a phone?** Yes: the interface switches to Arabic right to left, understands Arabic, English and Franco questions, and works on a phone and in dark mode.
+
+**Is the project still being developed?** No. It is finished and closed; this repository is its final description.
