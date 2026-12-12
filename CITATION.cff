@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: "Hallawa"
     given-names: "Ahmed"
-repository: "https://github.com/pikachu8240/Masar"
+repository: "https://github.com/ahmedhallawa82/Masar"
 url: "https://ahmedhallawa.pythonanywhere.com"
-license-url: "https://github.com/pikachu8240/Masar/blob/main/LICENSE"
+license-url: "https://github.com/ahmedhallawa82/Masar/blob/main/LICENSE"
 date-released: 2026-12-12
 version: "2.0"
